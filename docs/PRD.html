@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRD NEXA ACCESS AGENT</title>
+<style>
+:root{--navy:#101828;--blue:#2563eb;--soft:#eaf2ff;--teal:#0b7168;--softteal:#e6f6f3;--bg:#f7f9fc;--surface:#fff;--text:#1d2939;--muted:#596579;--line:#d9e0ea;--size:17px}
+html{scroll-behavior:smooth;font-size:var(--size);scroll-padding-top:4.5rem}
+html[data-contrast=high]{--bg:#fff;--text:#000;--muted:#222;--line:#444;--blue:#0b3fb8;--teal:#00483f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Geist,"Segoe UI",system-ui,sans-serif;line-height:1.65}
+a{color:var(--blue);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.7rem 1rem;z-index:9}
+header.bar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 1.5rem}
+.brand{font-weight:700}
+.tools{display:flex;gap:.5rem}
+button{min-height:44px;min-width:44px;font:inherit;font-size:.88rem;color:#fff;background:transparent;border:1px solid #66758f;border-radius:8px;padding:0 .8rem;cursor:pointer}
+button:hover{background:#25324a}header :focus-visible{outline-color:#fff}
+.hero{background:var(--navy);color:#fff;padding:4rem 1.5rem 3.5rem}
+.hero>div{max-width:76rem;margin:auto}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;letter-spacing:-.025em;margin:0 0 1rem;max-width:17ch;text-wrap:balance}
+.hero p{max-width:54ch;font-size:1.1rem;color:#d5deeb;margin:0}
+.layout{max-width:79rem;margin:auto;padding:2.5rem 1.5rem 5rem;display:grid;grid-template-columns:15rem minmax(0,1fr);gap:3.5rem}
+nav{position:sticky;top:5rem;align-self:start;max-height:calc(100vh - 6rem);overflow:auto;font-size:.88rem}
+nav ul{list-style:none;margin:0;padding:0}
+nav a{display:block;padding:.38rem .7rem;color:var(--muted);text-decoration:none;border-radius:6px}
+nav a:hover{color:var(--text);background:var(--soft)}
+nav a[aria-current]{color:var(--blue);background:var(--soft);font-weight:600}
+main>p,main>ul,main>ol,main>blockquote{max-width:70ch}
+h2{font-size:1.85rem;line-height:1.2;letter-spacing:-.02em;margin:3.6rem 0 1rem;color:var(--navy)}
+h3{font-size:1.2rem;margin:2.2rem 0 .6rem;color:var(--navy)}
+hr{display:none}li{margin:.3rem 0}
+blockquote{margin:1.5rem 0;padding:1.1rem 1.3rem;background:var(--softteal);border-radius:10px;font-size:1.1rem}blockquote p{margin:0}
+.table{overflow-x:auto;margin:1.1rem 0 1.6rem;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:.65rem .9rem;border-bottom:1px solid var(--line);min-width:6.5rem}
+th{color:var(--navy);background:#f0f4fa}tr:last-child td{border-bottom:0}
+td:first-child{min-width:7rem}
+code{background:var(--soft);padding:.1em .35em;border-radius:4px;font-size:.9em;overflow-wrap:anywhere}
+figure{margin:1.2rem 0;padding:1.3rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-x:auto;text-align:center}
+figure svg{max-width:100%;height:auto;max-height:46rem}
+.tag{display:inline-block;font-size:.76rem;font-weight:650;padding:.08rem .5rem;border-radius:5px;background:var(--soft);color:#1d4fbf}
+.tag.fakta{background:var(--softteal);color:var(--teal)}.tag.asumsi{background:#fff1d6;color:#7a4700}.tag.keputusan{background:var(--navy);color:#fff}
+@media(max-width:900px){.layout{display:block;padding-top:1.5rem}nav{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:1rem}.hero{padding:2.5rem 1.5rem}}
+@media(max-width:560px){header.bar{padding:.6rem 1rem;flex-wrap:wrap}h2{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header.bar,nav{display:none}.layout{display:block;padding:0}.hero{background:none;color:#000;padding:0}.hero p{color:#000}}
+</style>
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="bar"><span class="brand">NEXA ACCESS</span>
+<div class="tools" role="group" aria-label="Pengaturan tampilan">
+<button id="minus" aria-label="Perkecil huruf">A−</button><button id="plus" aria-label="Perbesar huruf">A+</button><button id="contrast" aria-pressed="false">Kontras tinggi</button></div></header>
+<div class="hero"><div><h1>Product Requirements Document</h1><p>Asisten harian yang membantu lansia dan penyandang disabilitas hidup lebih mandiri, aman, dan tetap terhubung dengan keluarga.</p></div></div>
+<div class="layout"><nav aria-label="Daftar isi"><ul><li><a href="#1-product-overview">1. Product overview</a></li><li><a href="#2-problem-statement">2. Problem statement</a></li><li><a href="#3-target-market">3. Target market</a></li><li><a href="#4-user-personas">4. User personas</a></li><li><a href="#5-user-journeys">5. User journeys</a></li><li><a href="#6-product-goals">6. Product goals</a></li><li><a href="#7-functional-requirements">7. Functional requirements</a></li><li><a href="#8-non-functional-requirements">8. Non-functional requirements</a></li><li><a href="#9-feature-prioritization">9. Feature prioritization</a></li><li><a href="#10-mvp-scope">10. MVP scope</a></li><li><a href="#11-acceptance-criteria">11. Acceptance criteria</a></li><li><a href="#12-business-model">12. Business model</a></li><li><a href="#13-product-roadmap">13. Product roadmap</a></li><li><a href="#14-keputusan-yang-dibutuhkan">14. Keputusan yang dibutuhkan</a></li><li><a href="#lampiran-a-risiko">Lampiran A: risiko</a></li><li><a href="#lampiran-b-sumber">Lampiran B: sumber</a></li><li><a href="#lampiran-c-istilah">Lampiran C: istilah</a></li></ul></nav><main id="isi"><div class="table" tabindex="0"><table>
+
+<tbody>
+<tr>
+<td>Produk</td>
+<td>NEXA ACCESS AGENT</td>
+</tr>
+<tr>
+<td>Kategori</td>
+<td>AI-powered Daily Living Assistant Platform</td>
+</tr>
+<tr>
+<td>Tagline</td>
+<td>Technology That Makes Everyday Life Easier, Safer, and More Independent.</td>
+</tr>
+<tr>
+<td>Tahap</td>
+<td>1 dari 7: Product Requirement Document</td>
+</tr>
+<tr>
+<td>Versi</td>
+<td>0.1, draf untuk ditinjau</td>
+</tr>
+<tr>
+<td>Tanggal</td>
+<td>27 Desember 2026</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cara membaca penanda</strong></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Penanda</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tag fakta">Fakta</span></td>
+<td>Didukung sumber di <a href="#lampiran-b-sumber">Lampiran B</a></td>
+</tr>
+<tr>
+<td><span class="tag asumsi">Asumsi</span></td>
+<td>Dugaan kerja yang belum dibuktikan</td>
+</tr>
+<tr>
+<td><span class="tag target">Target</span></td>
+<td>Angka yang ingin dicapai, bukan hasil pengukuran</td>
+</tr>
+<tr>
+<td><span class="tag keputusan">Keputusan</span></td>
+<td>Perlu persetujuan pemilik produk, dirangkum di <a href="#14-keputusan-yang-dibutuhkan">bagian 14</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-product-overview">1. Product overview</h2>
+<p>NEXA ACCESS AGENT membantu lansia dan penyandang disabilitas menjalani hari dengan lebih mandiri. Pengguna berbicara, menekan satu tombol besar, atau mengarahkan kamera. Aplikasi mengingatkan, membacakan, menjelaskan, dan menghubungi keluarga bila diperlukan.</p>
+<h3 id="11-bentuk-produk">1.1 Bentuk produk</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Bagian</th>
+<th>Dipakai oleh</th>
+<th>Fungsi utama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aplikasi mobile</td>
+<td>Lansia dan penyandang disabilitas</td>
+<td>Asisten suara, pengingat, SOS, kamera</td>
+</tr>
+<tr>
+<td>Aplikasi mobile dan web keluarga</td>
+<td>Keluarga dan pendamping</td>
+<td>Menyiapkan akun, menerima kabar, menanggapi SOS</td>
+</tr>
+<tr>
+<td>Web admin</td>
+<td>Administrator</td>
+<td>Akun, perangkat, integrasi, izin agent, audit</td>
+</tr>
+<tr>
+<td>Backend dan AI Agent</td>
+<td>Sistem</td>
+<td>Aturan bisnis, notifikasi, tindakan otomatis yang berizin</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12-yang-membedakan-dari-chatbot">1.2 Yang membedakan dari chatbot</h3>
+<p>Chatbot berhenti di jawaban. NEXA ACCESS menyelesaikan tindakan lalu memeriksa hasilnya: pengingat benar-benar berbunyi, pesan benar-benar sampai, dan kegagalan dikatakan apa adanya.</p>
+<h3 id="13-prinsip-produk">1.3 Prinsip produk</h3>
+<ol>
+<li><strong>Jujur soal keadaan.</strong> Aplikasi tidak pernah berkata "bantuan sudah dihubungi" tanpa bukti pengiriman.</li>
+<li><strong>Keselamatan tidak bergantung pada AI.</strong> SOS dan alarm pengingat berjalan dengan aturan pasti, bahkan ketika layanan AI mati.</li>
+<li><strong>Pengguna yang memegang kendali.</strong> Keluarga hanya melihat yang diizinkan pengguna.</li>
+<li><strong>Satu layar, satu tujuan.</strong> Fungsi utama dapat dicapai paling banyak dua langkah dari Beranda.</li>
+<li><strong>Akses sejak rilis pertama.</strong> Teks besar, pembaca layar, dan kontras tinggi bukan tambahan belakangan.</li>
+</ol>
+<h3 id="14-yang-bukan-tujuan-produk">1.4 Yang bukan tujuan produk</h3>
+<p>NEXA ACCESS bukan pengganti dokter, pendamping, layanan darurat, tongkat, atau anjing pemandu. Produk tidak mendiagnosis, tidak menentukan atau mengubah dosis, dan tidak mengendalikan alat medis.</p>
+<hr />
+<h2 id="2-problem-statement">2. Problem statement</h2>
+<blockquote>
+<p>Lansia dan penyandang disabilitas ingin tetap mandiri, tetapi teknologi yang tersedia terlalu rumit. Keluarga ingin menjaga, tetapi sering baru tahu ada masalah setelah terlambat.</p>
+</blockquote>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Masalah</th>
+<th>Akibat</th>
+<th>Jawaban produk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lupa jadwal kegiatan dan obat</td>
+<td>Kegiatan atau obat terlewat</td>
+<td>Pengingat bersuara dengan konfirmasi</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tunanetra sulit mengenali benda, tulisan, dan hambatan</td>
+<td>Bergantung pada orang lain</td>
+<td>Asisten kamera dengan penjelasan suara</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Keterbatasan motorik menyulitkan layar sentuh</td>
+<td>Ponsel sulit dipakai</td>
+<td>Perintah suara dan target sentuh besar</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Keluarga tidak tahu kapan bantuan dibutuhkan</td>
+<td>Cemas atau menelepon terus-menerus</td>
+<td>Kabar yang dibagikan sesuai izin</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Keadaan darurat terlambat diketahui</td>
+<td>Pertolongan tertunda</td>
+<td>SOS dengan status pengiriman yang jelas</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Aplikasi terlalu rumit untuk lansia</td>
+<td>Aplikasi ditinggalkan</td>
+<td>Mode lansia dan penyiapan oleh keluarga</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Takut diawasi dan direkam</td>
+<td>Penolakan memakai aplikasi</td>
+<td>Izin per jenis data, tanpa rekaman bawaan</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="21-akar-masalah">2.1 Akar masalah</h3>
+<p>Sebagian besar aplikasi menganggap pemakainya mampu membaca teks kecil, mengetik, mengingat kata sandi, dan selalu terhubung ke internet. Bagi pengguna kita, keempat anggapan itu sering tidak berlaku.</p>
+<hr />
+<h2 id="3-target-market">3. Target market</h2>
+<h3 id="31-data-yang-diketahui">3.1 Data yang diketahui</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Nilai</th>
+<th>Sumber</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Penduduk lansia Indonesia, 2025</td>
+<td>11,97% penduduk, sekitar 34 juta orang</td>
+<td><span class="tag fakta">Fakta</span> S1, S2</td>
+</tr>
+<tr>
+<td>Lansia yang memakai ponsel, 2025</td>
+<td>52,23%</td>
+<td><span class="tag fakta">Fakta</span> S3</td>
+</tr>
+<tr>
+<td>Lansia yang memakai internet, 2025</td>
+<td>34,13%, naik dari 14,10% pada 2021</td>
+<td><span class="tag fakta">Fakta</span> S3</td>
+</tr>
+<tr>
+<td>Lansia yang mengalami sakit, 2025</td>
+<td>44,02%</td>
+<td><span class="tag fakta">Fakta</span> S4</td>
+</tr>
+<tr>
+<td>Prevalensi disabilitas tipe 3</td>
+<td>1,24% laki-laki, 1,53% perempuan</td>
+<td><span class="tag fakta">Fakta</span> S5</td>
+</tr>
+<tr>
+<td>Daerah dengan layanan darurat 112</td>
+<td>198 dari 514 kabupaten/kota</td>
+<td><span class="tag fakta">Fakta</span> S6</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-artinya-untuk-produk">3.2 Artinya untuk produk</h3>
+<ul>
+<li><strong>Dua dari tiga lansia belum memakai internet.</strong> Pasar yang dapat dijangkau langsung kira-kira 11,6 juta lansia (34 juta × 34,13%). Ini hitungan kasar, bukan perkiraan penjualan.</li>
+<li><strong>Pembeli dan pemakai sering orang berbeda.</strong> <span class="tag asumsi">Asumsi</span> Anak dewasa yang memasang, menyiapkan, dan membayar. Karena itu alur penyiapan dirancang untuk keluarga, sedangkan pemakaian harian untuk lansia.</li>
+<li><strong>Aplikasi harus berguna tanpa internet.</strong> Alarm pengingat dan panggilan telepon wajib tetap bekerja.</li>
+<li><strong>Nomor 112 belum berlaku di semua tempat.</strong> Nomor darurat harus diatur per daerah dan diperiksa saat penyiapan.</li>
+</ul>
+<h3 id="33-urutan-segmen">3.3 Urutan segmen</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Urutan</th>
+<th>Segmen</th>
+<th>Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lansia yang masih mandiri, dengan anak yang tinggal terpisah</td>
+<td>Masalah jelas, ada pembeli, dan cocok dengan Fase 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tunanetra dan low vision pengguna ponsel</td>
+<td>Nilai besar dari asisten kamera di Fase 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Penyandang disabilitas motorik</td>
+<td>Terbantu suara sejak Fase 1, makin lengkap di fase berikutnya</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Panti, yayasan, dan layanan homecare</td>
+<td>Membutuhkan dashboard organisasi di Fase 4</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="34-alternatif-yang-dipakai-sekarang">3.4 Alternatif yang dipakai sekarang</h3>
+<p><span class="tag asumsi">Asumsi</span> Pesaing utama bukan aplikasi lain, melainkan kebiasaan: telepon harian, grup chat keluarga, alarm ponsel, kotak obat, dan tetangga. Kajian pesaing langsung, termasuk aplikasi deskripsi gambar dan jam pintar, belum dilakukan dan dijadwalkan sebelum rancangan UI final.</p>
+<hr />
+<h2 id="4-user-personas">4. User personas</h2>
+<p>Persona berikut adalah <strong>ilustrasi [ASUMSI]</strong> yang akan diperbaiki setelah wawancara pengguna, bukan orang nyata.</p>
+<h3 id="41-ibu-sri-71-tahun-lansia-mandiri">4.1 Ibu Sri, 71 tahun, lansia mandiri</h3>
+<ul>
+<li>Tinggal sendiri di Yogyakarta. Anaknya bekerja di Jakarta.</li>
+<li>Memakai ponsel untuk telepon dan video call. Tidak hafal kata sandi.</li>
+<li><strong>Butuh:</strong> diingatkan, mudah menelepon anak, tidak merasa diawasi.</li>
+<li><strong>Menghindari:</strong> teks kecil, banyak menu, istilah bahasa Inggris.</li>
+</ul>
+<h3 id="42-pak-bayu-38-tahun-tunanetra">4.2 Pak Bayu, 38 tahun, tunanetra</h3>
+<ul>
+<li>Pemijat profesional yang mahir memakai TalkBack.</li>
+<li><strong>Butuh:</strong> membaca label dan surat, mengenali benda, jawaban cepat.</li>
+<li><strong>Menghindari:</strong> tombol tanpa label, suara asisten yang bertabrakan dengan pembaca layar, jawaban yakin tetapi salah.</li>
+</ul>
+<h3 id="43-dewi-29-tahun-disabilitas-motorik">4.3 Dewi, 29 tahun, disabilitas motorik</h3>
+<ul>
+<li>Tangan sering gemetar dan sulit menekan tombol lama.</li>
+<li><strong>Butuh:</strong> perintah suara, target sentuh besar, waktu yang cukup untuk membatalkan.</li>
+<li><strong>Menghindari:</strong> gerakan geser, tekan-tahan, dan batas waktu pendek.</li>
+</ul>
+<h3 id="44-rani-42-tahun-anak-dan-pembeli">4.4 Rani, 42 tahun, anak dan pembeli</h3>
+<ul>
+<li>Mengurus ibunya dari jauh, bergantian dengan adiknya.</li>
+<li><strong>Butuh:</strong> tahu bila ada masalah, menyiapkan ponsel ibunya dari jauh, tidak dibanjiri notifikasi.</li>
+</ul>
+<h3 id="45-pak-joko-35-tahun-pendamping">4.5 Pak Joko, 35 tahun, pendamping</h3>
+<ul>
+<li>Datang tiga kali seminggu.</li>
+<li><strong>Butuh:</strong> jadwal hari ini, catatan singkat, akses yang berakhir saat tugasnya selesai.</li>
+</ul>
+<h3 id="46-nadia-31-tahun-administrator">4.6 Nadia, 31 tahun, administrator</h3>
+<ul>
+<li><strong>Butuh:</strong> melihat gangguan integrasi, menghentikan agent bermasalah, dan menelusuri siapa melakukan apa, tanpa membaca isi percakapan pribadi pengguna.</li>
+</ul>
+<h3 id="47-matriks-akses">4.7 Matriks akses</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Data atau tindakan</th>
+<th>Pengguna</th>
+<th>Keluarga</th>
+<th>Pendamping</th>
+<th>Admin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pengingat</td>
+<td>Penuh</td>
+<td>Sesuai izin</td>
+<td>Sesuai izin</td>
+<td>Tidak</td>
+</tr>
+<tr>
+<td>Riwayat konfirmasi obat</td>
+<td>Penuh</td>
+<td>Sesuai izin</td>
+<td>Sesuai izin</td>
+<td>Tidak</td>
+</tr>
+<tr>
+<td>Lokasi saat SOS</td>
+<td>Penuh</td>
+<td>Kontak SOS, bila diizinkan</td>
+<td>Kontak SOS, bila diizinkan</td>
+<td>Tidak</td>
+</tr>
+<tr>
+<td>Percakapan dengan asisten</td>
+<td>Penuh</td>
+<td>Tidak</td>
+<td>Tidak</td>
+<td>Tidak</td>
+</tr>
+<tr>
+<td>Foto dari asisten kamera</td>
+<td>Penuh</td>
+<td>Tidak</td>
+<td>Tidak</td>
+<td>Tidak</td>
+</tr>
+<tr>
+<td>Status perangkat</td>
+<td>Penuh</td>
+<td>Sesuai izin</td>
+<td>Sesuai izin</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>Audit tindakan agent</td>
+<td>Miliknya</td>
+<td>Tidak</td>
+<td>Tidak</td>
+<td>Metadata saja</td>
+</tr>
+<tr>
+<td>Mengubah izin</td>
+<td>Ya</td>
+<td>Tidak</td>
+<td>Tidak</td>
+<td>Tidak</td>
+</tr>
+</tbody>
+</table></div>
+<p>Izin selalu <strong>mati</strong> sejak awal dan dinyalakan satu per satu oleh pengguna. Bergabung ke grup keluarga tidak otomatis membuka data apa pun.</p>
+<hr />
+<h2 id="5-user-journeys">5. User journeys</h2>
+<h3 id="51-penyiapan-oleh-keluarga">5.1 Penyiapan oleh keluarga</h3>
+<ol>
+<li>Rani mendaftar di ponselnya dan membuat grup keluarga.</li>
+<li>Rani menyiapkan draf pengingat dan kontak darurat untuk ibunya.</li>
+<li>Ponsel Ibu Sri memindai kode QR atau memasukkan kode 6 angka. Tidak perlu kata sandi.</li>
+<li>Aplikasi membacakan izin yang diminta satu per satu dengan bahasa sederhana.</li>
+<li><strong>Ibu Sri sendiri</strong> yang menyetujui atau menolak setiap izin dan draf pengingat.</li>
+<li>Keduanya menjalankan <strong>uji SOS</strong> berlabel "INI LATIHAN" sampai Rani menerimanya.</li>
+</ol>
+<p>Penyiapan belum dianggap selesai sebelum uji SOS berhasil atau pengguna memilih melewatinya dengan peringatan yang jelas.</p>
+<h3 id="52-pengingat-obat">5.2 Pengingat obat</h3>
+<ol>
+<li>Alarm berbunyi di ponsel, termasuk tanpa internet, dan membacakan teks yang dimasukkan pengguna.</li>
+<li>Ibu Sri memilih <strong>Sudah</strong>, <strong>Nanti</strong>, atau <strong>Lewati</strong>.</li>
+<li>Jika tidak ada jawaban, pengingat diulang sesuai pengaturan.</li>
+<li>Jika tetap tidak ada jawaban dan izin aktif, keluarga menerima: "Pengingat pukul 08.00 belum dikonfirmasi."</li>
+</ol>
+<p>Aplikasi tidak menulis "Ibu belum minum obat", karena yang diketahui hanyalah bahwa pengingat belum dikonfirmasi.</p>
+<h3 id="53-sos">5.3 SOS</h3>
+<figure role="img" aria-label="Diagram alur status SOS" tabindex="0"><svg id="d0" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="statediagram" style="max-width: 678.477px; background-color: transparent;" viewBox="0 0 678.4765625 834" role="graphics-document document" aria-roledescription="stateDiagram"><style>#d0{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#d0 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#d0 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#d0 .error-icon{fill:#552222;}#d0 .error-text{fill:#552222;stroke:#552222;}#d0 .edge-thickness-normal{stroke-width:1px;}#d0 .edge-thickness-thick{stroke-width:3.5px;}#d0 .edge-pattern-solid{stroke-dasharray:0;}#d0 .edge-thickness-invisible{stroke-width:0;fill:none;}#d0 .edge-pattern-dashed{stroke-dasharray:3;}#d0 .edge-pattern-dotted{stroke-dasharray:2;}#d0 .marker{fill:#333333;stroke:#333333;}#d0 .marker.cross{stroke:#333333;}#d0 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#d0 p{margin:0;}#d0 defs [id$="-barbEnd"]{fill:#333333;stroke:#333333;}#d0 g.stateGroup text{fill:#9370DB;stroke:none;font-size:10px;}#d0 g.stateGroup text{fill:#333;stroke:none;font-size:10px;}#d0 g.stateGroup .state-title{font-weight:bolder;fill:#131300;}#d0 g.stateGroup rect{fill:#ECECFF;stroke:#9370DB;}#d0 g.stateGroup line{stroke:#333333;stroke-width:1;}#d0 .transition{stroke:#333333;stroke-width:1;fill:none;}#d0 .stateGroup .composit{fill:white;border-bottom:1px;}#d0 .stateGroup .alt-composit{fill:#e0e0e0;border-bottom:1px;}#d0 .state-note{stroke:#aaaa33;fill:#fff5ad;}#d0 .state-note text{fill:black;stroke:none;font-size:10px;}#d0 .stateLabel .box{stroke:none;stroke-width:0;fill:#ECECFF;opacity:0.5;}#d0 .edgeLabel .label rect{fill:#ECECFF;opacity:0.5;}#d0 .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#d0 .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#d0 .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#d0 .edgeLabel .label text{fill:#333;}#d0 .label div .edgeLabel{color:#333;}#d0 .stateLabel text{fill:#131300;font-size:10px;font-weight:bold;}#d0 .node circle.state-start{fill:#333333;stroke:#333333;}#d0 .node .fork-join{fill:#333333;stroke:#333333;}#d0 .node circle.state-end{fill:#9370DB;stroke:white;stroke-width:1.5;}#d0 .end-state-inner{fill:white;stroke-width:1.5;}#d0 .node rect{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#d0 .node polygon{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#d0 [id$="-barbEnd"]{fill:#333333;}#d0 .statediagram-cluster rect{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#d0 .cluster-label,#d0 .nodeLabel{color:#131300;}#d0 .statediagram-cluster rect.outer{rx:5px;ry:5px;}#d0 .statediagram-state .divider{stroke:#9370DB;}#d0 .statediagram-state .title-state{rx:5px;ry:5px;}#d0 .statediagram-cluster.statediagram-cluster .inner{fill:white;}#d0 .statediagram-cluster.statediagram-cluster-alt .inner{fill:#f0f0f0;}#d0 .statediagram-cluster .inner{rx:0;ry:0;}#d0 .statediagram-state rect.basic{rx:5px;ry:5px;}#d0 .statediagram-state rect.divider{stroke-dasharray:10,10;fill:#f0f0f0;}#d0 .note-edge{stroke-dasharray:5;}#d0 .statediagram-note rect{fill:#fff5ad;stroke:#aaaa33;stroke-width:1px;rx:0;ry:0;}#d0 .statediagram-note rect{fill:#fff5ad;stroke:#aaaa33;stroke-width:1px;rx:0;ry:0;}#d0 .statediagram-note text{fill:black;}#d0 .statediagram-note .nodeLabel{color:black;}#d0 .statediagram .edgeLabel{color:red;}#d0 [id$="-dependencyStart"],#d0 [id$="-dependencyEnd"]{fill:#333333;stroke:#333333;stroke-width:1;}#d0 .statediagramTitleText{text-anchor:middle;font-size:18px;fill:#333;}#d0 [data-look="neo"].statediagram-cluster rect{fill:#ECECFF;stroke:#9370DB;stroke-width:1;}#d0 [data-look="neo"].statediagram-cluster rect.outer{rx:5px;ry:5px;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d0 .node .neo-node{stroke:#9370DB;}#d0 [data-look="neo"].node rect,#d0 [data-look="neo"].cluster rect,#d0 [data-look="neo"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d0 [data-look="neo"].swimlane.cluster rect{filter:none;}#d0 [data-look="neo"].node path{stroke:#9370DB;stroke-width:1px;}#d0 [data-look="neo"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d0 [data-look="neo"].node .neo-line path{stroke:#9370DB;filter:none;}#d0 [data-look="neo"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d0 [data-look="neo"].node circle .state-start{fill:#000000;}#d0 [data-look="neo"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d0 [data-look="neo"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d0 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><defs><marker id="d0_stateDiagram-barbEnd" refX="19" refY="7" markerWidth="20" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M 19,7 L9,13 L14,7 L9,1 Z"/></marker></defs><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M334.715,22L334.715,28.167C334.715,34.333,334.715,46.667,334.715,59C334.715,71.333,334.715,83.667,334.715,89.833L334.715,96" id="d0-edge0" class="edge-thickness-normal edge-pattern-solid transition" style="fill:none;;;fill:none" data-edge="true" data-et="edge" data-id="edge0" data-points="W3sieCI6MzM0LjcxNDg0Mzc1LCJ5IjoyMn0seyJ4IjozMzQuNzE0ODQzNzUsInkiOjU5fSx7IngiOjMzNC43MTQ4NDM3NSwieSI6OTZ9XQ==" data-look="classic" marker-end="url(#d0_stateDiagram-barbEnd)"/><path d="M276.465,132.686L246.028,141.405C215.591,150.124,154.717,167.562,124.281,187.781C93.844,208,93.844,231,93.844,252C93.844,273,93.844,292,93.844,311C93.844,330,93.844,349,93.844,368C93.844,387,93.844,406,93.844,425.667C93.844,445.333,93.844,465.667,93.844,486C93.844,506.333,93.844,526.667,93.844,546.333C93.844,566,93.844,585,93.844,606C93.844,627,93.844,650,93.844,669.667C93.844,689.333,93.844,705.667,93.844,713.833L93.844,722" id="d0-edge1" class="edge-thickness-normal edge-pattern-solid transition" style="fill:none;;;fill:none" data-edge="true" data-et="edge" data-id="edge1" data-points="W3sieCI6Mjc2LjQ2NDg0Mzc1LCJ5IjoxMzIuNjg2MzExMDc3OTU2fSx7IngiOjkzLjg0Mzc1LCJ5IjoxODV9LHsieCI6OTMuODQzNzUsInkiOjI1NH0seyJ4Ijo5My44NDM3NSwieSI6MzExfSx7IngiOjkzLjg0Mzc1LCJ5IjozNjh9LHsieCI6OTMuODQzNzUsInkiOjQyNX0seyJ4Ijo5My44NDM3NSwieSI6NDg2fSx7IngiOjkzLjg0Mzc1LCJ5Ijo1NDd9LHsieCI6OTMuODQzNzUsInkiOjYwNH0seyJ4Ijo5My44NDM3NSwieSI6NjczfSx7IngiOjkzLjg0Mzc1LCJ5Ijo3MjJ9XQ==" data-look="classic" marker-end="url(#d0_stateDiagram-barbEnd)"/><path d="M353.562,136L361.258,144.167C368.954,152.333,384.346,168.667,392.042,185C399.738,201.333,399.738,217.667,399.738,225.833L399.738,234" id="d0-edge2" class="edge-thickness-normal edge-pattern-solid transition" style="fill:none;;;fill:none" data-edge="true" data-et="edge" data-id="edge2" data-points="W3sieCI6MzUzLjU2MjIxNjkzODQwNTgsInkiOjEzNn0seyJ4IjozOTkuNzM4MjgxMjUsInkiOjE4NX0seyJ4IjozOTkuNzM4MjgxMjUsInkiOjIzNH1d" data-look="classic" marker-end="url(#d0_stateDiagram-barbEnd)"/><path d="M366.589,274L356.367,280.167C346.146,286.333,325.704,298.667,315.483,311C305.262,323.333,305.262,335.667,305.262,341.833L305.262,348" id="d0-edge3" class="edge-thickness-normal edge-pattern-solid transition" style="fill:none;;;fill:none" data-edge="true" data-et="edge" data-id="edge3" data-points="W3sieCI6MzY2LjU4ODYxMDE5NzM2ODQ0LCJ5IjoyNzR9LHsieCI6MzA1LjI2MTcxODc1LCJ5IjozMTF9LHsieCI6MzA1LjI2MTcxODc1LCJ5IjozNDh9XQ==" data-look="classic" marker-end="url(#d0_stateDiagram-barbEnd)"/><path d="M440.637,267.113L463.451,274.427C486.266,281.742,531.895,296.371,554.709,313.185C577.523,330,577.523,349,577.523,368C577.523,387,577.523,406,577.523,422.333C577.523,438.667,577.523,452.333,577.523,459.167L577.523,466" id="d0-edge4" class="edge-thickness-normal edge-pattern-solid transition" style="fill:none;;;fill:none" data-edge="true" data-et="edge" data-id="edge4" data-points="W3sieCI6NDQwLjYzNjcxODc1LCJ5IjoyNjcuMTEyNTE3MzAyNzQ4NjR9LHsieCI6NTc3LjUyMzQzNzUsInkiOjMxMX0seyJ4Ijo1NzcuNTIzNDM3NSwieSI6MzY4fSx7IngiOjU3Ny41MjM0Mzc1LCJ5Ijo0MjV9LHsieCI6NTc3LjUyMzQzNzUsInkiOjQ2Nn1d" data-look="classic" marker-end="url(#d0_stateDiagram-barbEnd)"/><path d="M274.948,388L265.601,394.167C256.254,400.333,237.561,412.667,228.214,429C218.867,445.333,218.867,465.667,218.867,486C218.867,506.333,218.867,526.667,228.214,543C237.561,559.333,256.254,571.667,265.601,577.833L274.948,584" id="d0-edge5" class="edge-thickness-normal edge-pattern-solid transition" style="fill:none;;;fill:none" data-edge="true" data-et="edge" data-id="edge5" data-points="W3sieCI6Mjc0Ljk0Nzg0ODEzNTk2NDkzLCJ5IjozODh9LHsieCI6MjE4Ljg2NzE4NzUsInkiOjQyNX0seyJ4IjoyMTguODY3MTg3NSwieSI6NDg2fSx7IngiOjIxOC44NjcxODc1LCJ5Ijo1NDd9LHsieCI6Mjc0Ljk0Nzg0ODEzNTk2NDkzLCJ5Ijo1ODR9XQ==" data-look="classic" marker-end="url(#d0_stateDiagram-barbEnd)"/><path d="M335.576,388L344.922,394.167C354.269,400.333,372.963,412.667,382.309,425.667C391.656,438.667,391.656,452.333,391.656,459.167L391.656,466" id="d0-edge6" class="edge-thickness-normal edge-pattern-solid transition" style="fill:none;;;fill:none" data-edge="true" data-et="edge" data-id="edge6" data-points="W3sieCI6MzM1LjU3NTU4OTM2NDAzNTA3LCJ5IjozODh9LHsieCI6MzkxLjY1NjI1LCJ5Ijo0MjV9LHsieCI6MzkxLjY1NjI1LCJ5Ijo0NjZ9XQ==" data-look="classic" marker-end="url(#d0_stateDiagram-barbEnd)"/><path d="M391.656,506L391.656,512.833C391.656,519.667,391.656,533.333,382.309,546.333C372.963,559.333,354.269,571.667,344.922,577.833L335.576,584" id="d0-edge7" class="edge-thickness-normal edge-pattern-solid transition" style="fill:none;;;fill:none" data-edge="true" data-et="edge" data-id="edge7" data-points="W3sieCI6MzkxLjY1NjI1LCJ5Ijo1MDZ9LHsieCI6MzkxLjY1NjI1LCJ5Ijo1NDd9LHsieCI6MzM1LjU3NTU4OTM2NDAzNTA3LCJ5Ijo1ODR9XQ==" data-look="classic" marker-end="url(#d0_stateDiagram-barbEnd)"/><path d="M577.523,506L577.523,512.833C577.523,519.667,577.523,533.333,577.523,546.333C577.523,559.333,577.523,571.667,577.523,577.833L577.523,584" id="d0-edge8" class="edge-thickness-normal edge-pattern-solid transition" style="fill:none;;;fill:none" data-edge="true" data-et="edge" data-id="edge8" data-points="W3sieCI6NTc3LjUyMzQzNzUsInkiOjUwNn0seyJ4Ijo1NzcuNTIzNDM3NSwieSI6NTQ3fSx7IngiOjU3Ny41MjM0Mzc1LCJ5Ijo1ODR9XQ==" data-look="classic" marker-end="url(#d0_stateDiagram-barbEnd)"/><path d="M305.262,624L305.262,632.167C305.262,640.333,305.262,656.667,316.444,673C327.626,689.333,349.99,705.667,361.172,713.833L372.354,722" id="d0-edge9" class="edge-thickness-normal edge-pattern-solid transition" style="fill:none;;;fill:none" data-edge="true" data-et="edge" data-id="edge9" data-points="W3sieCI6MzA1LjI2MTcxODc1LCJ5Ijo2MjR9LHsieCI6MzA1LjI2MTcxODc1LCJ5Ijo2NzN9LHsieCI6MzcyLjM1Mzc3MDM4MDQzNDc1LCJ5Ijo3MjJ9XQ==" data-look="classic" marker-end="url(#d0_stateDiagram-barbEnd)"/><path d="M577.523,624L577.523,632.167C577.523,640.333,577.523,656.667,553.6,674.118C529.676,691.57,481.828,710.14,457.904,719.425L433.98,728.71" id="d0-edge10" class="edge-thickness-normal edge-pattern-solid transition" style="fill:none;;;fill:none" data-edge="true" data-et="edge" data-id="edge10" data-points="W3sieCI6NTc3LjUyMzQzNzUsInkiOjYyNH0seyJ4Ijo1NzcuNTIzNDM3NSwieSI6NjczfSx7IngiOjQzMy45ODA0Njg3NSwieSI6NzI4LjcxMDMwMjU1MDkxOTZ9XQ==" data-look="classic" marker-end="url(#d0_stateDiagram-barbEnd)"/><path d="M93.844,762L93.844,766.167C93.844,770.333,93.844,778.667,132.831,788.013C171.819,797.359,249.794,807.718,288.782,812.898L327.769,818.077" id="d0-edge11" class="edge-thickness-normal edge-pattern-solid transition" style="fill:none;;;fill:none" data-edge="true" data-et="edge" data-id="edge11" data-points="W3sieCI6OTMuODQzNzUsInkiOjc2Mn0seyJ4Ijo5My44NDM3NSwieSI6Nzg3fSx7IngiOjMyNy43NjkyMjIxNDc4NDQ2MywieSI6ODE4LjA3NzI2NjIzNDc3ODR9XQ==" data-look="classic" marker-end="url(#d0_stateDiagram-barbEnd)"/><path d="M399.738,762L399.738,766.167C399.738,770.333,399.738,778.667,389.949,787.651C380.159,796.635,360.58,806.271,350.791,811.088L341.001,815.906" id="d0-edge12" class="edge-thickness-normal edge-pattern-solid transition" style="fill:none;;;fill:none" data-edge="true" data-et="edge" data-id="edge12" data-points="W3sieCI6Mzk5LjczODI4MTI1LCJ5Ijo3NjJ9LHsieCI6Mzk5LjczODI4MTI1LCJ5Ijo3ODd9LHsieCI6MzQxLjAwMTQ0MzY0MTg0MDcsInkiOjgxNS45MDYxNzQwNzcwMTh9XQ==" data-look="classic" marker-end="url(#d0_stateDiagram-barbEnd)"/></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(334.71484375, 59)"><g class="label" data-id="edge0" transform="translate(-52.9140625, -12)"><foreignObject width="105.828125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>SOS diaktifkan</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(93.84375, 425)"><g class="label" data-id="edge1" transform="translate(-85.84375, -12)"><foreignObject width="171.6875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>pengguna membatalkan</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(399.73828125, 185)"><g class="label" data-id="edge2" transform="translate(-100, -24)"><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="edgeLabel"><p>waktu habis atau Kirim Sekarang</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(305.26171875, 311)"><g class="label" data-id="edge3" transform="translate(-82.7265625, -12)"><foreignObject width="165.453125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>ada bukti dari penyedia</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(577.5234375, 368)"><g class="label" data-id="edge4" transform="translate(-63.1484375, -12)"><foreignObject width="126.296875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>semua jalur gagal</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(218.8671875, 486)"><g class="label" data-id="edge5" transform="translate(-100, -24)"><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="edgeLabel"><p>kontak menekan Saya Tangani</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(391.65625, 425)"><g class="label" data-id="edge6" transform="translate(-60.9375, -12)"><foreignObject width="121.875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>belum ditanggapi</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(391.65625, 547)"><g class="label" data-id="edge7" transform="translate(-69.828125, -12)"><foreignObject width="139.65625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>kontak menanggapi</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(577.5234375, 547)"><g class="label" data-id="edge8" transform="translate(-92.953125, -12)"><foreignObject width="185.90625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>tombol telepon ditonjolkan</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(305.26171875, 673)"><g class="label" data-id="edge9" transform="translate(-100, -24)"><foreignObject width="200" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="edgeLabel"><p>pengguna atau penanggap menutup</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(577.5234375, 673)"><g class="label" data-id="edge10" transform="translate(-68.953125, -12)"><foreignObject width="137.90625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>pengguna menutup</p></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="edge11" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="edge12" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="d0-state-root_start-0" data-look="classic" transform="translate(334.71484375, 15)"><circle class="state-start" r="7" width="14" height="14"/></g><g class="node  statediagram-state" id="d0-state-HitungMundur-2" data-look="classic" transform="translate(334.71484375, 116)"><rect class="basic label-container" style="" rx="5" ry="5" x="-58.25" y="-20" width="116.5" height="40"/><g class="label" style="" transform="translate(-50.25, -12)"><rect/><foreignObject width="100.5" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel markdown-node-label"><p>HitungMundur</p></span></div></foreignObject></g></g><g class="node  statediagram-state" id="d0-state-Dibatalkan-11" data-look="classic" transform="translate(93.84375, 742)"><rect class="basic label-container" style="" rx="5" ry="5" x="-45.8046875" y="-20" width="91.609375" height="40"/><g class="label" style="" transform="translate(-37.8046875, -12)"><rect/><foreignObject width="75.609375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel markdown-node-label"><p>Dibatalkan</p></span></div></foreignObject></g></g><g class="node  statediagram-state" id="d0-state-Mengirim-4" data-look="classic" transform="translate(399.73828125, 254)"><rect class="basic label-container" style="" rx="5" ry="5" x="-40.8984375" y="-20" width="81.796875" height="40"/><g class="label" style="" transform="translate(-32.8984375, -12)"><rect/><foreignObject width="65.796875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel markdown-node-label"><p>Mengirim</p></span></div></foreignObject></g></g><g class="node  statediagram-state" id="d0-state-Terkirim-6" data-look="classic" transform="translate(305.26171875, 368)"><rect class="basic label-container" style="" rx="5" ry="5" x="-36" y="-20" width="72" height="40"/><g class="label" style="" transform="translate(-28, -12)"><rect/><foreignObject width="56" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel markdown-node-label"><p>Terkirim</p></span></div></foreignObject></g></g><g class="node  statediagram-state" id="d0-state-Gagal-8" data-look="classic" transform="translate(577.5234375, 486)"><rect class="basic label-container" style="" rx="5" ry="5" x="-29.3515625" y="-20" width="58.703125" height="40"/><g class="label" style="" transform="translate(-21.3515625, -12)"><rect/><foreignObject width="42.703125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel markdown-node-label"><p>Gagal</p></span></div></foreignObject></g></g><g class="node  statediagram-state" id="d0-state-Ditanggapi-9" data-look="classic" transform="translate(305.26171875, 604)"><rect class="basic label-container" style="" rx="5" ry="5" x="-46.25" y="-20" width="92.5" height="40"/><g class="label" style="" transform="translate(-38.25, -12)"><rect/><foreignObject width="76.5" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel markdown-node-label"><p>Ditanggapi</p></span></div></foreignObject></g></g><g class="node  statediagram-state" id="d0-state-Eskalasi-7" data-look="classic" transform="translate(391.65625, 486)"><rect class="basic label-container" style="" rx="5" ry="5" x="-37.7890625" y="-20" width="75.578125" height="40"/><g class="label" style="" transform="translate(-29.7890625, -12)"><rect/><foreignObject width="59.578125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel markdown-node-label"><p>Eskalasi</p></span></div></foreignObject></g></g><g class="node  statediagram-state" id="d0-state-TeleponLangsung-10" data-look="classic" transform="translate(577.5234375, 604)"><rect class="basic label-container" style="" rx="5" ry="5" x="-71.171875" y="-20" width="142.34375" height="40"/><g class="label" style="" transform="translate(-63.171875, -12)"><rect/><foreignObject width="126.34375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel markdown-node-label"><p>TeleponLangsung</p></span></div></foreignObject></g></g><g class="node  statediagram-state" id="d0-state-Selesai-12" data-look="classic" transform="translate(399.73828125, 742)"><rect class="basic label-container" style="" rx="5" ry="5" x="-34.2421875" y="-20" width="68.484375" height="40"/><g class="label" style="" transform="translate(-26.2421875, -12)"><rect/><foreignObject width="52.484375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel markdown-node-label"><p>Selesai</p></span></div></foreignObject></g></g><g class="node default" id="d0-state-root_end-12" data-look="classic" transform="translate(334.71484375, 819)"><g class="outer-path"><path d="M7 0 C7 0.40517908122283747, 6.964012880168563 0.816513743121899, 6.893654271085456 1.2155372436685123 C6.823295662002349 1.6145607442151257, 6.716427752933756 2.013397210557766, 6.5778483455013586 2.394141003279681 C6.439268938068961 2.7748847960015954, 6.26476736710249 3.149104622578984, 6.062177826491071 3.4999999999999996 C5.859588285879653 3.8508953774210153, 5.622755194947063 4.189128084166967, 5.362311101832846 4.499513267805774 C5.10186700871863 4.809898451444582, 4.809898451444583 5.10186700871863, 4.499513267805775 5.362311101832846 C4.189128084166968 5.622755194947063, 3.8508953774210166 5.859588285879652, 3.500000000000001 6.06217782649107 C3.149104622578985 6.264767367102489, 2.7748847960015963 6.439268938068961, 2.3941410032796817 6.5778483455013586 C2.013397210557767 6.716427752933756, 1.6145607442151264 6.823295662002349, 1.2155372436685128 6.893654271085456 C0.8165137431218992 6.964012880168563, 0.4051790812228379 7, 4.286263797015736e-16 7 C-0.405179081222837 7, -0.8165137431218985 6.964012880168563, -1.2155372436685121 6.893654271085456 C-1.6145607442151257 6.823295662002349, -2.0133972105577667 6.716427752933756, -2.394141003279681 6.5778483455013586 C-2.774884796001595 6.439268938068961, -3.149104622578983 6.26476736710249, -3.4999999999999982 6.062177826491071 C-3.8508953774210135 5.859588285879653, -4.189128084166966 5.6227551949470636, -4.499513267805773 5.362311101832848 C-4.809898451444581 5.101867008718632, -5.101867008718628 4.809898451444586, -5.3623111018328435 4.499513267805779 C-5.622755194947059 4.189128084166971, -5.859588285879649 3.8508953774210206, -6.062177826491068 3.5000000000000053 C-6.264767367102486 3.14910462257899, -6.439268938068958 2.774884796001602, -6.577848345501356 2.394141003279688 C-6.716427752933754 2.0133972105577738, -6.823295662002347 1.614560744215134, -6.893654271085454 1.215537243668521 C-6.9640128801685615 0.816513743121908, -6.999999999999999 0.4051790812228472, -7 1.0183126166254463e-14 C-7.000000000000001 -0.40517908122282686, -6.964012880168565 -0.8165137431218878, -6.893654271085459 -1.215537243668501 C-6.823295662002352 -1.6145607442151142, -6.716427752933759 -2.0133972105577542, -6.577848345501363 -2.394141003279669 C-6.439268938068967 -2.7748847960015834, -6.264767367102496 -3.149104622578972, -6.062177826491078 -3.4999999999999876 C-5.859588285879661 -3.8508953774210033, -5.6227551949470715 -4.1891280841669545, -5.362311101832856 -4.499513267805763 C-5.10186700871864 -4.809898451444571, -4.809898451444594 -5.10186700871862, -4.499513267805787 -5.362311101832836 C-4.189128084166979 -5.622755194947053, -3.850895377421028 -5.859588285879643, -3.5000000000000133 -6.062177826491062 C-3.1491046225789985 -6.264767367102482, -2.774884796001611 -6.439268938068954, -2.3941410032796973 -6.577848345501353 C-2.0133972105577835 -6.716427752933752, -1.6145607442151435 -6.823295662002345, -1.2155372436685306 -6.893654271085453 C-0.8165137431219176 -6.9640128801685615, -0.40517908122285695 -6.999999999999999, -1.9937625952807352e-14 -7 C0.4051790812228171 -7.000000000000001, 0.8165137431218781 -6.964012880168565, 1.2155372436684913 -6.89365427108546 C1.6145607442151044 -6.823295662002354, 2.013397210557745 -6.716427752933763, 2.3941410032796595 -6.5778483455013665 C2.774884796001574 -6.43926893806897, 3.149104622578963 -6.2647673671025, 3.499999999999979 -6.062177826491083 C3.8508953774209953 -5.859588285879665, 4.189128084166947 -5.622755194947077, 4.499513267805756 -5.362311101832862 C4.809898451444564 -5.1018670087186475, 5.101867008718613 -4.809898451444602, 5.362311101832829 -4.499513267805796 C5.622755194947046 -4.189128084166989, 5.859588285879637 -3.8508953774210393, 6.062177826491056 -3.500000000000025 C6.2647673671024755 -3.1491046225790105, 6.439268938068949 -2.774884796001623, 6.577848345501348 -2.3941410032797092 C6.716427752933747 -2.0133972105577955, 6.823295662002342 -1.6145607442151562, 6.893654271085451 -1.2155372436685434 C6.96401288016856 -0.8165137431219307, 6.982275711847575 -0.2025895406114567, 7 -3.2800750208310675e-14 C7.017724288152425 0.2025895406113911, 7.017724288152424 -0.2025895406114242, 7 0" stroke="none" stroke-width="0" fill="#ECECFF" style=""/><path d="M7 0 C7 0.40517908122283747, 6.964012880168563 0.816513743121899, 6.893654271085456 1.2155372436685123 C6.823295662002349 1.6145607442151257, 6.716427752933756 2.013397210557766, 6.5778483455013586 2.394141003279681 C6.439268938068961 2.7748847960015954, 6.26476736710249 3.149104622578984, 6.062177826491071 3.4999999999999996 C5.859588285879653 3.8508953774210153, 5.622755194947063 4.189128084166967, 5.362311101832846 4.499513267805774 C5.10186700871863 4.809898451444582, 4.809898451444583 5.10186700871863, 4.499513267805775 5.362311101832846 C4.189128084166968 5.622755194947063, 3.8508953774210166 5.859588285879652, 3.500000000000001 6.06217782649107 C3.149104622578985 6.264767367102489, 2.7748847960015963 6.439268938068961, 2.3941410032796817 6.5778483455013586 C2.013397210557767 6.716427752933756, 1.6145607442151264 6.823295662002349, 1.2155372436685128 6.893654271085456 C0.8165137431218992 6.964012880168563, 0.4051790812228379 7, 4.286263797015736e-16 7 C-0.405179081222837 7, -0.8165137431218985 6.964012880168563, -1.2155372436685121 6.893654271085456 C-1.6145607442151257 6.823295662002349, -2.0133972105577667 6.716427752933756, -2.394141003279681 6.5778483455013586 C-2.774884796001595 6.439268938068961, -3.149104622578983 6.26476736710249, -3.4999999999999982 6.062177826491071 C-3.8508953774210135 5.859588285879653, -4.189128084166966 5.6227551949470636, -4.499513267805773 5.362311101832848 C-4.809898451444581 5.101867008718632, -5.101867008718628 4.809898451444586, -5.3623111018328435 4.499513267805779 C-5.622755194947059 4.189128084166971, -5.859588285879649 3.8508953774210206, -6.062177826491068 3.5000000000000053 C-6.264767367102486 3.14910462257899, -6.439268938068958 2.774884796001602, -6.577848345501356 2.394141003279688 C-6.716427752933754 2.0133972105577738, -6.823295662002347 1.614560744215134, -6.893654271085454 1.215537243668521 C-6.9640128801685615 0.816513743121908, -6.999999999999999 0.4051790812228472, -7 1.0183126166254463e-14 C-7.000000000000001 -0.40517908122282686, -6.964012880168565 -0.8165137431218878, -6.893654271085459 -1.215537243668501 C-6.823295662002352 -1.6145607442151142, -6.716427752933759 -2.0133972105577542, -6.577848345501363 -2.394141003279669 C-6.439268938068967 -2.7748847960015834, -6.264767367102496 -3.149104622578972, -6.062177826491078 -3.4999999999999876 C-5.859588285879661 -3.8508953774210033, -5.6227551949470715 -4.1891280841669545, -5.362311101832856 -4.499513267805763 C-5.10186700871864 -4.809898451444571, -4.809898451444594 -5.10186700871862, -4.499513267805787 -5.362311101832836 C-4.189128084166979 -5.622755194947053, -3.850895377421028 -5.859588285879643, -3.5000000000000133 -6.062177826491062 C-3.1491046225789985 -6.264767367102482, -2.774884796001611 -6.439268938068954, -2.3941410032796973 -6.577848345501353 C-2.0133972105577835 -6.716427752933752, -1.6145607442151435 -6.823295662002345, -1.2155372436685306 -6.893654271085453 C-0.8165137431219176 -6.9640128801685615, -0.40517908122285695 -6.999999999999999, -1.9937625952807352e-14 -7 C0.4051790812228171 -7.000000000000001, 0.8165137431218781 -6.964012880168565, 1.2155372436684913 -6.89365427108546 C1.6145607442151044 -6.823295662002354, 2.013397210557745 -6.716427752933763, 2.3941410032796595 -6.5778483455013665 C2.774884796001574 -6.43926893806897, 3.149104622578963 -6.2647673671025, 3.499999999999979 -6.062177826491083 C3.8508953774209953 -5.859588285879665, 4.189128084166947 -5.622755194947077, 4.499513267805756 -5.362311101832862 C4.809898451444564 -5.1018670087186475, 5.101867008718613 -4.809898451444602, 5.362311101832829 -4.499513267805796 C5.622755194947046 -4.189128084166989, 5.859588285879637 -3.8508953774210393, 6.062177826491056 -3.500000000000025 C6.2647673671024755 -3.1491046225790105, 6.439268938068949 -2.774884796001623, 6.577848345501348 -2.3941410032797092 C6.716427752933747 -2.0133972105577955, 6.823295662002342 -1.6145607442151562, 6.893654271085451 -1.2155372436685434 C6.96401288016856 -0.8165137431219307, 6.982275711847575 -0.2025895406114567, 7 -3.2800750208310675e-14 C7.017724288152425 0.2025895406113911, 7.017724288152424 -0.2025895406114242, 7 0" stroke="#333333" stroke-width="2" fill="none" stroke-dasharray="0 0" style=""/><g><path d="M2.5 0 C2.5 0.14470681472244193, 2.487147457203058 0.29161205111496386, 2.46201938253052 0.4341204441673258 C2.436891307857982 0.5766288372196877, 2.3987241974763416 0.7190704323420595, 2.3492315519647713 0.8550503583141718 C2.299738906453201 0.991030284286284, 2.2374169168223177 1.124680222349637, 2.165063509461097 1.2499999999999998 C2.092710102099876 1.3753197776503625, 2.0081268553382365 1.496117172916774, 1.915111107797445 1.6069690242163481 C1.8220953602566536 1.7178208755159223, 1.7178208755159226 1.8220953602566536, 1.6069690242163484 1.915111107797445 C1.4961171729167742 2.0081268553382365, 1.375319777650363 2.0927101020998755, 1.2500000000000002 2.1650635094610964 C1.1246802223496375 2.2374169168223172, 0.9910302842862845 2.2997389064532, 0.8550503583141721 2.349231551964771 C0.7190704323420597 2.3987241974763416, 0.576628837219688 2.436891307857982, 0.43412044416732604 2.46201938253052 C0.291612051114964 2.487147457203058, 0.14470681472244212 2.5, 1.5308084989341916e-16 2.5 C-0.1447068147224418 2.5, -0.2916120511149638 2.487147457203058, -0.43412044416732576 2.46201938253052 C-0.5766288372196877 2.436891307857982, -0.7190704323420595 2.3987241974763416, -0.8550503583141718 2.3492315519647713 C-0.991030284286284 2.299738906453201, -1.124680222349637 2.2374169168223177, -1.2499999999999996 2.165063509461097 C-1.375319777650362 2.092710102099876, -1.4961171729167733 2.008126855338237, -1.6069690242163475 1.9151111077974459 C-1.7178208755159217 1.8220953602566548, -1.822095360256653 1.7178208755159234, -1.9151111077974443 1.6069690242163495 C-2.0081268553382357 1.4961171729167755, -2.0927101020998746 1.3753197776503645, -2.1650635094610955 1.250000000000002 C-2.2374169168223164 1.1246802223496395, -2.2997389064531992 0.9910302842862865, -2.34923155196477 0.8550503583141743 C-2.3987241974763407 0.7190704323420621, -2.436891307857981 0.5766288372196907, -2.4620193825305194 0.434120444167329 C-2.487147457203058 0.29161205111496724, -2.5 0.14470681472244545, -2.5 3.636830773662308e-15 C-2.5 -0.14470681472243818, -2.4871474572030587 -0.2916120511149599, -2.4620193825305208 -0.4341204441673218 C-2.436891307857983 -0.5766288372196837, -2.398724197476343 -0.7190704323420553, -2.3492315519647726 -0.8550503583141675 C-2.2997389064532023 -0.9910302842862798, -2.23741691682232 -1.1246802223496328, -2.165063509461099 -1.2499999999999956 C-2.092710102099878 -1.3753197776503583, -2.00812685533824 -1.4961171729167695, -1.9151111077974488 -1.606969024216344 C-1.8220953602566576 -1.7178208755159183, -1.7178208755159263 -1.82209536025665, -1.6069690242163523 -1.9151111077974416 C-1.4961171729167784 -2.0081268553382334, -1.3753197776503672 -2.0927101020998724, -1.2500000000000047 -2.1650635094610937 C-1.1246802223496422 -2.237416916822315, -0.9910302842862897 -2.299738906453198, -0.8550503583141776 -2.3492315519647686 C-0.7190704323420656 -2.3987241974763394, -0.5766288372196942 -2.4368913078579806, -0.43412044416733236 -2.462019382530519 C-0.29161205111497057 -2.4871474572030574, -0.1447068147224489 -2.4999999999999996, -7.120580697431198e-15 -2.5 C0.14470681472243463 -2.5000000000000004, 0.29161205111495647 -2.487147457203059, 0.4341204441673183 -2.4620193825305217 C0.5766288372196802 -2.436891307857984, 0.7190704323420518 -2.3987241974763442, 0.8550503583141642 -2.349231551964774 C0.9910302842862766 -2.2997389064532037, 1.1246802223496295 -2.2374169168223212, 1.2499999999999925 -2.165063509461101 C1.3753197776503554 -2.0927101020998804, 1.4961171729167668 -2.008126855338242, 1.6069690242163412 -1.915111107797451 C1.7178208755159157 -1.82209536025666, 1.8220953602566472 -1.7178208755159294, 1.915111107797439 -1.6069690242163557 C2.0081268553382308 -1.496117172916782, 2.09271010209987 -1.3753197776503712, 2.1650635094610915 -1.2500000000000089 C2.237416916822313 -1.1246802223496466, 2.299738906453196 -0.9910302842862939, 2.3492315519647673 -0.855050358314182 C2.3987241974763385 -0.71907043234207, 2.4368913078579792 -0.5766288372196986, 2.462019382530518 -0.4341204441673369 C2.487147457203057 -0.29161205111497523, 2.4936698970884197 -0.07235340736123454, 2.5 -1.1714553645825241e-14 C2.5063301029115803 0.07235340736121111, 2.50633010291158 -0.07235340736122292, 2.5 0" stroke="none" stroke-width="0" fill="#9370DB" style=""/><path d="M2.5 0 C2.5 0.14470681472244193, 2.487147457203058 0.29161205111496386, 2.46201938253052 0.4341204441673258 C2.436891307857982 0.5766288372196877, 2.3987241974763416 0.7190704323420595, 2.3492315519647713 0.8550503583141718 C2.299738906453201 0.991030284286284, 2.2374169168223177 1.124680222349637, 2.165063509461097 1.2499999999999998 C2.092710102099876 1.3753197776503625, 2.0081268553382365 1.496117172916774, 1.915111107797445 1.6069690242163481 C1.8220953602566536 1.7178208755159223, 1.7178208755159226 1.8220953602566536, 1.6069690242163484 1.915111107797445 C1.4961171729167742 2.0081268553382365, 1.375319777650363 2.0927101020998755, 1.2500000000000002 2.1650635094610964 C1.1246802223496375 2.2374169168223172, 0.9910302842862845 2.2997389064532, 0.8550503583141721 2.349231551964771 C0.7190704323420597 2.3987241974763416, 0.576628837219688 2.436891307857982, 0.43412044416732604 2.46201938253052 C0.291612051114964 2.487147457203058, 0.14470681472244212 2.5, 1.5308084989341916e-16 2.5 C-0.1447068147224418 2.5, -0.2916120511149638 2.487147457203058, -0.43412044416732576 2.46201938253052 C-0.5766288372196877 2.436891307857982, -0.7190704323420595 2.3987241974763416, -0.8550503583141718 2.3492315519647713 C-0.991030284286284 2.299738906453201, -1.124680222349637 2.2374169168223177, -1.2499999999999996 2.165063509461097 C-1.375319777650362 2.092710102099876, -1.4961171729167733 2.008126855338237, -1.6069690242163475 1.9151111077974459 C-1.7178208755159217 1.8220953602566548, -1.822095360256653 1.7178208755159234, -1.9151111077974443 1.6069690242163495 C-2.0081268553382357 1.4961171729167755, -2.0927101020998746 1.3753197776503645, -2.1650635094610955 1.250000000000002 C-2.2374169168223164 1.1246802223496395, -2.2997389064531992 0.9910302842862865, -2.34923155196477 0.8550503583141743 C-2.3987241974763407 0.7190704323420621, -2.436891307857981 0.5766288372196907, -2.4620193825305194 0.434120444167329 C-2.487147457203058 0.29161205111496724, -2.5 0.14470681472244545, -2.5 3.636830773662308e-15 C-2.5 -0.14470681472243818, -2.4871474572030587 -0.2916120511149599, -2.4620193825305208 -0.4341204441673218 C-2.436891307857983 -0.5766288372196837, -2.398724197476343 -0.7190704323420553, -2.3492315519647726 -0.8550503583141675 C-2.2997389064532023 -0.9910302842862798, -2.23741691682232 -1.1246802223496328, -2.165063509461099 -1.2499999999999956 C-2.092710102099878 -1.3753197776503583, -2.00812685533824 -1.4961171729167695, -1.9151111077974488 -1.606969024216344 C-1.8220953602566576 -1.7178208755159183, -1.7178208755159263 -1.82209536025665, -1.6069690242163523 -1.9151111077974416 C-1.4961171729167784 -2.0081268553382334, -1.3753197776503672 -2.0927101020998724, -1.2500000000000047 -2.1650635094610937 C-1.1246802223496422 -2.237416916822315, -0.9910302842862897 -2.299738906453198, -0.8550503583141776 -2.3492315519647686 C-0.7190704323420656 -2.3987241974763394, -0.5766288372196942 -2.4368913078579806, -0.43412044416733236 -2.462019382530519 C-0.29161205111497057 -2.4871474572030574, -0.1447068147224489 -2.4999999999999996, -7.120580697431198e-15 -2.5 C0.14470681472243463 -2.5000000000000004, 0.29161205111495647 -2.487147457203059, 0.4341204441673183 -2.4620193825305217 C0.5766288372196802 -2.436891307857984, 0.7190704323420518 -2.3987241974763442, 0.8550503583141642 -2.349231551964774 C0.9910302842862766 -2.2997389064532037, 1.1246802223496295 -2.2374169168223212, 1.2499999999999925 -2.165063509461101 C1.3753197776503554 -2.0927101020998804, 1.4961171729167668 -2.008126855338242, 1.6069690242163412 -1.915111107797451 C1.7178208755159157 -1.82209536025666, 1.8220953602566472 -1.7178208755159294, 1.915111107797439 -1.6069690242163557 C2.0081268553382308 -1.496117172916782, 2.09271010209987 -1.3753197776503712, 2.1650635094610915 -1.2500000000000089 C2.237416916822313 -1.1246802223496466, 2.299738906453196 -0.9910302842862939, 2.3492315519647673 -0.855050358314182 C2.3987241974763385 -0.71907043234207, 2.4368913078579792 -0.5766288372196986, 2.462019382530518 -0.4341204441673369 C2.487147457203057 -0.29161205111497523, 2.4936698970884197 -0.07235340736123454, 2.5 -1.1714553645825241e-14 C2.5063301029115803 0.07235340736121111, 2.50633010291158 -0.07235340736122292, 2.5 0" stroke="#9370DB" stroke-width="2" fill="none" stroke-dasharray="0 0" style=""/></g></g></g></g></g></g><defs><filter id="d0-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="d0-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs></svg></figure>
+<p>Aturan penting:</p>
+<ul>
+<li><strong>Tombol telepon terlihat sejak detik pertama</strong>, bukan hanya setelah pengiriman gagal.</li>
+<li>Mengaktifkan SOS berarti menyetujui pengiriman ke kontak yang sudah dipilih. Lokasi hanya ikut bila izinnya sudah diberikan.</li>
+<li>Aplikasi <strong>tidak</strong> menelepon 112 atau layanan darurat secara otomatis. Pengguna atau kontak yang menekan tombolnya.</li>
+</ul>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Status di layar</th>
+<th>Syarat menampilkannya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sedang mengirim</td>
+<td>Permintaan dibuat, belum ada bukti</td>
+</tr>
+<tr>
+<td>Terkirim ke Rani</td>
+<td>Penyedia melaporkan pesan diterima perangkat</td>
+</tr>
+<tr>
+<td>Belum pasti terkirim</td>
+<td>Penyedia menerima permintaan, tetapi belum ada laporan perangkat</td>
+</tr>
+<tr>
+<td>Rani menanggapi</td>
+<td>Rani menekan <strong>Saya tangani</strong></td>
+</tr>
+<tr>
+<td>Gagal terkirim</td>
+<td>Semua percobaan gagal</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="54-asisten-kamera-fase-2">5.4 Asisten kamera (Fase 2)</h3>
+<ol>
+<li>Pak Bayu membuka <strong>Kamera</strong> dan memilih <strong>Baca tulisan</strong> atau <strong>Apa ini?</strong></li>
+<li>Indikator kamera aktif muncul dan disebutkan dengan suara.</li>
+<li>Aplikasi memberi panduan bila gambar gelap atau buram.</li>
+<li>Hasil dibacakan. Bila keyakinan rendah: "Saya tidak yakin. Mungkin ini kotak obat. Coba dekatkan."</li>
+<li>Gambar dihapus setelah diproses, kecuali pengguna memilih menyimpannya.</li>
+</ol>
+<h3 id="55-kejadian-sensor-fase-3">5.5 Kejadian sensor (Fase 3)</h3>
+<figure role="img" aria-label="Diagram alur kejadian sensor" tabindex="0"><svg id="d1" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 1351.62px; background-color: transparent;" viewBox="0 0 1351.625 239.6171875" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#d1{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#d1 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#d1 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#d1 .error-icon{fill:#552222;}#d1 .error-text{fill:#552222;stroke:#552222;}#d1 .edge-thickness-normal{stroke-width:1px;}#d1 .edge-thickness-thick{stroke-width:3.5px;}#d1 .edge-pattern-solid{stroke-dasharray:0;}#d1 .edge-thickness-invisible{stroke-width:0;fill:none;}#d1 .edge-pattern-dashed{stroke-dasharray:3;}#d1 .edge-pattern-dotted{stroke-dasharray:2;}#d1 .marker{fill:#333333;stroke:#333333;}#d1 .marker.cross{stroke:#333333;}#d1 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#d1 p{margin:0;}#d1 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#333;}#d1 .cluster-label text{fill:#333;}#d1 .cluster-label span{color:#333;}#d1 .cluster-label span p{background-color:transparent;}#d1 .label text,#d1 span{fill:#333;color:#333;}#d1 .node rect,#d1 .node circle,#d1 .node ellipse,#d1 .node polygon,#d1 .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#d1 .rough-node .label text,#d1 .node .label text,#d1 .image-shape .label,#d1 .icon-shape .label{text-anchor:middle;}#d1 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#d1 .rough-node .label,#d1 .node .label,#d1 .image-shape .label,#d1 .icon-shape .label{text-align:center;}#d1 .node.clickable{cursor:pointer;}#d1 .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#d1 .arrowheadPath{fill:#333333;}#d1 .edgePath .path{stroke:#333333;stroke-width:1px;}#d1 .flowchart-link{stroke:#333333;fill:none;}#d1 .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#d1 .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#d1 .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#d1 .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#d1 .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#d1 .cluster text{fill:#333;}#d1 .cluster span{color:#333;}#d1 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#d1 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#d1 rect.text{fill:none;stroke-width:0;}#d1 .icon-shape,#d1 .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#d1 .icon-shape p,#d1 .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#d1 .icon-shape .label rect,#d1 .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#d1 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#d1 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#d1 .node .neo-node{stroke:#9370DB;}#d1 [data-look="neo"].node rect,#d1 [data-look="neo"].cluster rect,#d1 [data-look="neo"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d1 [data-look="neo"].swimlane.cluster rect{filter:none;}#d1 [data-look="neo"].node path{stroke:#9370DB;stroke-width:1px;}#d1 [data-look="neo"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d1 [data-look="neo"].node .neo-line path{stroke:#9370DB;filter:none;}#d1 [data-look="neo"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d1 [data-look="neo"].node circle .state-start{fill:#000000;}#d1 [data-look="neo"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d1 [data-look="neo"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#d1 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="d1_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="d1_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="d1_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="d1_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="d1_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="d1_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="d1_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="d1_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="d1_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="d1_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="d1_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="d1_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M185.391,114.617L189.557,114.617C193.724,114.617,202.057,114.617,209.724,114.617C217.391,114.617,224.391,114.617,227.891,114.617L231.391,114.617" id="d1-L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6MTg1LjM5MDYyNSwieSI6MTE0LjYxNzE4NzV9LHsieCI6MjEwLjM5MDYyNSwieSI6MTE0LjYxNzE4NzV9LHsieCI6MjM1LjM5MDYyNSwieSI6MTE0LjYxNzE4NzV9XQ==" data-look="classic" marker-end="url(#d1_flowchart-v2-pointEnd)"/><path d="M426.094,114.617L430.26,114.617C434.427,114.617,442.76,114.617,450.427,114.617C458.094,114.617,465.094,114.617,468.594,114.617L472.094,114.617" id="d1-L_B_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_C_0" data-points="W3sieCI6NDI2LjA5Mzc1LCJ5IjoxMTQuNjE3MTg3NX0seyJ4Ijo0NTEuMDkzNzUsInkiOjExNC42MTcxODc1fSx7IngiOjQ3Ni4wOTM3NSwieSI6MTE0LjYxNzE4NzV9XQ==" data-look="classic" marker-end="url(#d1_flowchart-v2-pointEnd)"/><path d="M659.394,84.683L678.209,77.339C697.023,69.995,734.652,55.306,784.447,47.962C834.242,40.617,896.203,40.617,958.436,40.617C1020.669,40.617,1083.174,40.617,1128.101,44.199C1173.028,47.78,1200.376,54.943,1214.05,58.525L1227.724,62.106" id="d1-L_C_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_D_0" data-points="W3sieCI6NjU5LjM5NDI4MzgxNjcyOTQsInkiOjg0LjY4MzM0NjMxNjcyOTQxfSx7IngiOjc3Mi4yODEyNSwieSI6NDAuNjE3MTg3NX0seyJ4Ijo5NTguMTY0MDYyNSwieSI6NDAuNjE3MTg3NX0seyJ4IjoxMTQ1LjY3OTY4NzUsInkiOjQwLjYxNzE4NzV9LHsieCI6MTIzMS41OTM3NSwieSI6NjMuMTE5NjIwODU5MTQxNjl9XQ==" data-look="classic" marker-end="url(#d1_flowchart-v2-pointEnd)"/><path d="M659.394,144.551L678.209,151.895C697.023,159.24,734.652,173.928,784.447,181.273C834.242,188.617,896.203,188.617,958.436,188.617C1020.669,188.617,1083.174,188.617,1127.862,190.139C1172.55,191.661,1199.421,194.704,1212.856,196.226L1226.291,197.747" id="d1-L_C_E_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_E_0" data-points="W3sieCI6NjU5LjM5NDI4MzgxNjcyOTQsInkiOjE0NC41NTEwMjg2ODMyNzA2fSx7IngiOjc3Mi4yODEyNSwieSI6MTg4LjYxNzE4NzV9LHsieCI6OTU4LjE2NDA2MjUsInkiOjE4OC42MTcxODc1fSx7IngiOjExNDUuNjc5Njg3NSwieSI6MTg4LjYxNzE4NzV9LHsieCI6MTIzMC4yNjU2MjUsInkiOjE5OC4xOTc1NDM2NTUyOTI1NX1d" data-look="classic" marker-end="url(#d1_flowchart-v2-pointEnd)"/><path d="M689.328,114.617L703.154,114.617C716.979,114.617,744.63,114.617,771.615,114.617C798.599,114.617,824.917,114.617,838.076,114.617L851.234,114.617" id="d1-L_C_F_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_F_0" data-points="W3sieCI6Njg5LjMyODEyNSwieSI6MTE0LjYxNzE4NzV9LHsieCI6NzcyLjI4MTI1LCJ5IjoxMTQuNjE3MTg3NX0seyJ4Ijo4NTUuMjM0Mzc1LCJ5IjoxMTQuNjE3MTg3NX1d" data-look="classic" marker-end="url(#d1_flowchart-v2-pointEnd)"/><path d="M1061.094,114.617L1075.191,114.617C1089.289,114.617,1117.484,114.617,1145.256,111.036C1173.028,107.454,1200.376,100.291,1214.05,96.71L1227.724,93.128" id="d1-L_F_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_F_D_0" data-points="W3sieCI6MTA2MS4wOTM3NSwieSI6MTE0LjYxNzE4NzV9LHsieCI6MTE0NS42Nzk2ODc1LCJ5IjoxMTQuNjE3MTg3NX0seyJ4IjoxMjMxLjU5Mzc1LCJ5Ijo5Mi4xMTQ3NTQxNDA4NTgzMX1d" data-look="classic" marker-end="url(#d1_flowchart-v2-pointEnd)"/><path d="M1005.927,141.617L1029.22,154.784C1052.512,167.951,1099.096,194.284,1135.823,205.929C1172.55,217.574,1199.421,214.53,1212.856,213.009L1226.291,211.487" id="d1-L_F_E_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_F_E_0" data-points="W3sieCI6MTAwNS45Mjc0NzY0MTUwOTQ0LCJ5IjoxNDEuNjE3MTg3NX0seyJ4IjoxMTQ1LjY3OTY4NzUsInkiOjIyMC42MTcxODc1fSx7IngiOjEyMzAuMjY1NjI1LCJ5IjoyMTEuMDM2ODMxMzQ0NzA3NDV9XQ==" data-look="classic" marker-end="url(#d1_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_A_B_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_B_C_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(958.1640625, 40.6171875)"><g class="label" data-id="L_C_D_0" transform="translate(-35.1328125, -12)"><foreignObject width="70.265625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>Saya baik</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(958.1640625, 188.6171875)"><g class="label" data-id="L_C_E_0" transform="translate(-52.046875, -12)"><foreignObject width="104.09375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>Butuh bantuan</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(772.28125, 114.6171875)"><g class="label" data-id="L_C_F_0" transform="translate(-57.953125, -12)"><foreignObject width="115.90625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>Tidak menjawab</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(1145.6796875, 114.6171875)"><g class="label" data-id="L_F_D_0" transform="translate(-59.5859375, -12)"><foreignObject width="119.171875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>Dipastikan aman</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(1112.85658, 202.06274)"><g class="label" data-id="L_F_E_0" transform="translate(-49.8203125, -12)"><foreignObject width="99.640625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>Perlu bantuan</p></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="d1-flowchart-A-0" data-look="classic" transform="translate(96.6953125, 114.6171875)"><rect class="basic label-container" style="" x="-88.6953125" y="-27" width="177.390625" height="54"/><g class="label" style="" transform="translate(-58.6953125, -12)"><rect/><foreignObject width="117.390625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Sinyal terdeteksi</p></span></div></foreignObject></g></g><g class="node default" id="d1-flowchart-B-1" data-look="classic" transform="translate(330.7421875, 114.6171875)"><rect class="basic label-container" style="" x="-95.3515625" y="-27" width="190.703125" height="54"/><g class="label" style="" transform="translate(-65.3515625, -12)"><rect/><foreignObject width="130.703125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Belum terverifikasi</p></span></div></foreignObject></g></g><g class="node default" id="d1-flowchart-C-3" data-look="classic" transform="translate(582.7109375, 114.6171875)"><polygon points="106.6171875,0 213.234375,-106.6171875 106.6171875,-213.234375 0,-106.6171875" class="label-container" transform="translate(-106.1171875, 106.6171875)"/><g class="label" style="" transform="translate(-79.6171875, -12)"><rect/><foreignObject width="159.234375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Pengguna menjawab?</p></span></div></foreignObject></g></g><g class="node default" id="d1-flowchart-D-5" data-look="classic" transform="translate(1286.9453125, 77.6171875)"><rect class="basic label-container" style="" x="-55.3515625" y="-27" width="110.703125" height="54"/><g class="label" style="" transform="translate(-25.3515625, -12)"><rect/><foreignObject width="50.703125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Ditutup</p></span></div></foreignObject></g></g><g class="node default" id="d1-flowchart-E-7" data-look="classic" transform="translate(1286.9453125, 204.6171875)"><rect class="basic label-container" style="" x="-56.6796875" y="-27" width="113.359375" height="54"/><g class="label" style="" transform="translate(-26.6796875, -12)"><rect/><foreignObject width="53.359375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Darurat</p></span></div></foreignObject></g></g><g class="node default" id="d1-flowchart-F-9" data-look="classic" transform="translate(958.1640625, 114.6171875)"><rect class="basic label-container" style="" x="-102.9296875" y="-27" width="205.859375" height="54"/><g class="label" style="" transform="translate(-72.9296875, -12)"><rect/><foreignObject width="145.859375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Tanya kontak terpilih</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="d1-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="d1-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs></svg></figure>
+<p>Satu sinyal tidak pernah ditulis sebagai "pengguna jatuh". Pesannya: "Ada gerakan yang tidak biasa. Kami belum bisa memastikan."</p>
+<hr />
+<h2 id="6-product-goals">6. Product goals</h2>
+<h3 id="61-ukuran-utama">6.1 Ukuran utama</h3>
+<p><strong>Pengguna aktif mandiri mingguan:</strong> pengguna yang menyelesaikan minimal tiga kegiatan dalam seminggu, misalnya mengonfirmasi pengingat, memakai asisten, atau menghubungi keluarga, tanpa bantuan orang lain.</p>
+<h3 id="62-tujuan-dan-target">6.2 Tujuan dan target</h3>
+<p>Semua angka berikut adalah <span class="tag target">Target</span> awal untuk pilot tertutup dan akan ditinjau setelah data pertama.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tujuan</th>
+<th>Ukuran</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mudah disiapkan</td>
+<td>Penyiapan selesai termasuk uji SOS</td>
+<td>≥ 70% keluarga, median ≤ 15 menit</td>
+</tr>
+<tr>
+<td>Mudah dipakai</td>
+<td>Lansia menyelesaikan 5 tugas inti tanpa bantuan</td>
+<td>≥ 80% tugas</td>
+</tr>
+<tr>
+<td>Pengingat dapat diandalkan</td>
+<td>Alarm berbunyi dalam 60 detik dari jadwal</td>
+<td>≥ 99% pada ponsel yang didukung</td>
+</tr>
+<tr>
+<td>SOS dapat diandalkan</td>
+<td>Bukti terkirim ke minimal satu kontak</td>
+<td>≥ 95% dalam 30 detik saat online</td>
+</tr>
+<tr>
+<td>SOS jujur</td>
+<td>Status "terkirim" tanpa bukti</td>
+<td><strong>0 kejadian</strong></td>
+</tr>
+<tr>
+<td>Tetap dipakai</td>
+<td>Aktif di minggu ke-8</td>
+<td>≥ 40%</td>
+</tr>
+<tr>
+<td>Privasi terjaga</td>
+<td>Data terlihat tanpa izin</td>
+<td><strong>0 kejadian</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="63-ukuran-penyeimbang">6.3 Ukuran penyeimbang</h3>
+<p>Agar pertumbuhan tidak merugikan pengguna, yang juga dipantau adalah jumlah SOS salah tekan, notifikasi per keluarga per hari, izin yang dicabut, dan jawaban AI yang dilaporkan keliru.</p>
+<hr />
+<h2 id="7-functional-requirements">7. Functional requirements</h2>
+<p><strong>P0</strong> wajib untuk rilis fase tersebut, <strong>P1</strong> penting, <strong>P2</strong> bila sempat. Kolom F menunjukkan fase.</p>
+<h3 id="71-akun-dan-identitas">7.1 Akun dan identitas</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kebutuhan</th>
+<th>Prioritas</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AUTH-01</td>
+<td>Daftar, masuk, keluar, dan verifikasi email untuk keluarga, pendamping, dan admin</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>AUTH-02</td>
+<td>Pengguna utama masuk dengan kode QR atau kode sekali pakai dari keluarga, tanpa kata sandi</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>AUTH-03</td>
+<td>Pengguna utama dapat membuat akun sendiri tanpa keluarga</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>AUTH-04</td>
+<td>Lupa dan atur ulang kata sandi</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>AUTH-05</td>
+<td>MFA wajib untuk admin, opsional untuk lainnya</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>AUTH-06</td>
+<td>Daftar perangkat aktif dan pencabutan akses perangkat</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>AUTH-07</td>
+<td>Ekspor data dan hapus akun dari dalam aplikasi</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="72-modul-1-ai-daily-assistant">7.2 Modul 1: AI Daily Assistant</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kebutuhan</th>
+<th>Prioritas</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ASST-01</td>
+<td>Satu tombol <strong>Bicara dengan NEXA</strong> di Beranda</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>ASST-02</td>
+<td>Ubah suara ke teks dan teks ke suara dalam bahasa Indonesia</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>ASST-03</td>
+<td>Menjawab "Apa yang harus saya lakukan sekarang?" hanya dari pengingat yang tersimpan</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>ASST-04</td>
+<td>Membuat pengingat lewat suara, dibacakan ulang, lalu disimpan setelah disetujui</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>ASST-05</td>
+<td>Menghubungi kontak lewat suara setelah konfirmasi</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>ASST-06</td>
+<td>Teks sebagai alternatif suara, dan suara sebagai alternatif teks</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>ASST-07</td>
+<td>Pengaturan kecepatan dan volume suara</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>ASST-08</td>
+<td>Menolak dengan sopan pertanyaan diagnosis dan dosis, lalu mengarahkan ke tenaga kesehatan</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>ASST-09</td>
+<td>Bila ucapan menunjukkan keadaan darurat, langsung menampilkan SOS dan tombol telepon</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>ASST-10</td>
+<td>Ingatan preferensi yang dapat dilihat, diubah, dan dihapus pengguna</td>
+<td>P1</td>
+<td>4</td>
+</tr>
+<tr>
+<td>ASST-11</td>
+<td>Bahasa daerah, dimulai dari satu bahasa setelah data uji tersedia</td>
+<td>P2</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="73-modul-2-ai-vision-assistant">7.3 Modul 2: AI Vision Assistant</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kebutuhan</th>
+<th>Prioritas</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VIS-01</td>
+<td>Membaca tulisan (OCR) dan label produk</td>
+<td>P0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>VIS-02</td>
+<td>Mengenali benda umum dan menjelaskan suasana</td>
+<td>P0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>VIS-03</td>
+<td>Menyebut keraguan bila keyakinan di bawah ambang yang diuji</td>
+<td>P0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>VIS-04</td>
+<td>Panduan suara untuk gambar gelap, buram, atau terpotong</td>
+<td>P0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>VIS-05</td>
+<td>Pemberitahuan benda yang mungkin menghalangi, tanpa menyebut jarak</td>
+<td>P1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>VIS-06</td>
+<td>Label obat dibacakan apa adanya, disertai saran memeriksa ulang ke apoteker atau pendamping</td>
+<td>P0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>VIS-07</td>
+<td>Tidak mengenali identitas orang</td>
+<td>P0</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="74-modul-3-ai-safety-monitoring">7.4 Modul 3: AI Safety Monitoring</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kebutuhan</th>
+<th>Prioritas</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SAFE-01</td>
+<td>Menghubungkan perangkat melalui adapter dengan daftar dukungan resmi</td>
+<td>P0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>SAFE-02</td>
+<td>Pemantauan tidak ada aktivitas berdasarkan jadwal yang dipilih pengguna</td>
+<td>P0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>SAFE-03</td>
+<td>Empat status kejadian: terdeteksi, belum terverifikasi, dikonfirmasi, darurat</td>
+<td>P0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>SAFE-04</td>
+<td>Menanyakan keadaan pengguna sebelum memberi tahu keluarga</td>
+<td>P0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>SAFE-05</td>
+<td>Memberi tahu bila sensor terputus atau baterai lemah</td>
+<td>P0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>SAFE-06</td>
+<td>Deteksi jatuh, hanya dari perangkat yang mendukung dan setelah kajian regulasi</td>
+<td>P1</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="75-modul-4-medication-and-daily-reminder">7.5 Modul 4: Medication and Daily Reminder</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kebutuhan</th>
+<th>Prioritas</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>REM-01</td>
+<td>Pengingat kegiatan, obat, minum, dan jadwal kontrol, sekali atau berulang</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>REM-02</td>
+<td>Alarm dijadwalkan di ponsel dan berbunyi tanpa internet</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>REM-03</td>
+<td>Konfirmasi <strong>Sudah</strong>, <strong>Nanti</strong>, atau <strong>Lewati</strong></td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>REM-04</td>
+<td>Riwayat konfirmasi</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>REM-05</td>
+<td>Pemberitahuan ke keluarga bila belum dikonfirmasi, sesuai izin</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>REM-06</td>
+<td>Pengingat obat dari orang lain berstatus draf sampai disetujui pengguna</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>REM-07</td>
+<td>Teks obat disimpan persis seperti dimasukkan dan tidak diubah AI</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>REM-08</td>
+<td>Pemeriksaan izin alarm dan penghemat baterai, dengan panduan bila bermasalah</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="76-modul-5-family-connection">7.6 Modul 5: Family Connection</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kebutuhan</th>
+<th>Prioritas</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FAM-01</td>
+<td>Membuat grup, mengundang, dan mengeluarkan anggota</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>FAM-02</td>
+<td>Izin per orang dan per jenis data, dapat dicabut kapan saja</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>FAM-03</td>
+<td>Ringkasan yang hanya memuat data yang dibagikan</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>FAM-04</td>
+<td>Akses pendamping dengan tanggal berakhir</td>
+<td>P1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>FAM-05</td>
+<td>Layar <strong>Siapa melihat data saya</strong></td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>FAM-06</td>
+<td>Permintaan kabar dengan jawaban sekali tekan: <strong>Saya baik</strong></td>
+<td>P1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>FAM-07</td>
+<td>Pesan singkat dalam grup</td>
+<td>P2</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="77-modul-6-emergency-assistance">7.7 Modul 6: Emergency Assistance</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kebutuhan</th>
+<th>Prioritas</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOS-01</td>
+<td>Tombol SOS di Beranda dan dapat dijangkau dari semua halaman utama</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SOS-02</td>
+<td>Pilihan cara mengaktifkan: tekan-tahan, dua kali tekan, atau suara</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SOS-03</td>
+<td>Hitung mundur dengan <strong>Batalkan</strong> dan <strong>Kirim sekarang</strong>, lamanya dapat diatur</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SOS-04</td>
+<td>Minimal satu kontak darurat terverifikasi, disarankan tiga</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SOS-05</td>
+<td>Pengiriman lewat lebih dari satu jalur dengan status per kontak</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SOS-06</td>
+<td>Tanggapan <strong>Saya tangani</strong> dan eskalasi ke kontak berikutnya</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SOS-07</td>
+<td>Lokasi terakhir beserta waktunya, bila diizinkan</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SOS-08</td>
+<td>Tombol telepon ke kontak dan layanan darurat, bekerja tanpa internet</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SOS-09</td>
+<td>Nomor layanan darurat diatur per kabupaten/kota</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SOS-10</td>
+<td>Mode latihan yang tidak dapat disangka keadaan nyata</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SOS-11</td>
+<td>Riwayat kejadian</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SOS-12</td>
+<td>Pembatalan setelah terkirim mengirim kabar susulan kepada kontak</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>SOS berjalan dengan aturan pasti. LLM tidak berada di jalur pengirimannya.</p>
+<h3 id="78-modul-7-accessibility-settings">7.8 Modul 7: Accessibility Settings</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kebutuhan</th>
+<th>Prioritas</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ACC-01</td>
+<td>Mode lansia: teks lebih besar, pilihan lebih sedikit</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>ACC-02</td>
+<td>Mendukung TalkBack dan VoiceOver di semua alur inti</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>ACC-03</td>
+<td>Ukuran huruf sampai 200% tanpa teks terpotong</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>ACC-04</td>
+<td>Kontras tinggi</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>ACC-05</td>
+<td>Gerakan dikurangi, mengikuti pengaturan ponsel</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>ACC-06</td>
+<td>Target sentuh minimal 48 dp, dan 64 dp di mode lansia</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>ACC-07</td>
+<td>Navigasi suara untuk halaman utama</td>
+<td>P1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="79-modul-8-ai-agent-control-center">7.9 Modul 8: AI Agent Control Center</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kebutuhan</th>
+<th>Prioritas</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CTRL-01</td>
+<td>Catatan setiap tindakan agent: pemicu, izin, hasil, dan waktu</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>CTRL-02</td>
+<td>Tombol henti untuk setiap agent, tanpa mematikan SOS dan alarm</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>CTRL-03</td>
+<td>Status integrasi dan daftar kesalahan</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>CTRL-04</td>
+<td>Daftar alat yang boleh dipakai setiap agent</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>CTRL-05</td>
+<td>Persetujuan tindakan berisiko</td>
+<td>P0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>CTRL-06</td>
+<td>Penggunaan model, API, dan biayanya</td>
+<td>P1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="710-agent-dan-batas-kewenangannya">7.10 Agent dan batas kewenangannya</h3>
+<p>Semua agent mengikuti pola OBSERVE → UNDERSTAND → PLAN → VALIDATE → EXECUTE → VERIFY → LOG.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>F</th>
+<th>Boleh otomatis</th>
+<th>Perlu persetujuan</th>
+<th>Tidak boleh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Personal Assistant</td>
+<td>1</td>
+<td>Membaca pengingat, menjawab</td>
+<td>Menyimpan pengingat, menghubungi orang</td>
+<td>Mengarang jadwal, memberi saran medis</td>
+</tr>
+<tr>
+<td>Reminder</td>
+<td>1</td>
+<td>Membunyikan pengingat yang disetujui</td>
+<td>Mengubah jadwal</td>
+<td>Mengubah teks atau dosis obat</td>
+</tr>
+<tr>
+<td>Emergency</td>
+<td>1</td>
+<td>Mengirim ke kontak setelah SOS aktif</td>
+<td>Membagikan lokasi, lewat izin sebelumnya</td>
+<td>Mengaku terkirim tanpa bukti</td>
+</tr>
+<tr>
+<td>Family Coordination</td>
+<td>1</td>
+<td>Kabar yang sudah diizinkan</td>
+<td>Jenis kabar baru</td>
+<td>Membuka data tanpa izin</td>
+</tr>
+<tr>
+<td>Supervisor</td>
+<td>1</td>
+<td>Menolak tindakan di luar izin</td>
+<td>Tidak ada</td>
+<td>Memperluas izin sendiri</td>
+</tr>
+<tr>
+<td>Vision</td>
+<td>2</td>
+<td>Menjelaskan gambar yang diambil pengguna</td>
+<td>Menyimpan gambar</td>
+<td>Mengenali wajah, menyebut jarak</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>2</td>
+<td>Menyederhanakan penjelasan</td>
+<td>Tidak ada</td>
+<td>Menghilangkan peringatan</td>
+</tr>
+<tr>
+<td>Safety Monitoring</td>
+<td>3</td>
+<td>Menanyakan keadaan pengguna</td>
+<td>Memberi tahu keluarga, lewat izin sebelumnya</td>
+<td>Menyatakan jatuh dari satu sinyal</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="tag keputusan">Keputusan K3</span> Di Fase 1, Reminder, Emergency, Family Coordination, dan Supervisor dibangun sebagai layanan dengan aturan pasti. Hanya Personal Assistant yang memakai LLM. Pemeriksaan izin tidak boleh bergantung pada penilaian model.</p>
+<h3 id="711-website-dan-admin">7.11 Website dan admin</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kebutuhan</th>
+<th>Prioritas</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WEB-01</td>
+<td>Landing page sesuai brief, tanpa testimoni atau angka karangan</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>WEB-02</td>
+<td>Dashboard keluarga</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>WEB-03</td>
+<td>Admin: pengguna, audit, kesalahan, dan status integrasi</td>
+<td>P0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>WEB-04</td>
+<td>Harga dibaca dari konfigurasi</td>
+<td>P1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>WEB-05</td>
+<td>Pengelolaan perangkat</td>
+<td>P0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>WEB-06</td>
+<td>Organisasi, langganan, dan penagihan</td>
+<td>P0</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="8-non-functional-requirements">8. Non-functional requirements</h2>
+<h3 id="81-kinerja-dan-keandalan">8.1 Kinerja dan keandalan</h3>
+<p>Angka berikut adalah <span class="tag target">Target</span> yang harus dibuktikan lewat pengujian.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Kebutuhan</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Beranda siap dipakai di ponsel kelas menengah bawah</td>
+<td>≤ 3 detik</td>
+</tr>
+<tr>
+<td>Suara pertama asisten setelah pengguna selesai bicara (p95)</td>
+<td>≤ 4 detik</td>
+</tr>
+<tr>
+<td>Respons API biasa (p95)</td>
+<td>≤ 500 ms</td>
+</tr>
+<tr>
+<td>Ketersediaan layanan SOS</td>
+<td>99,9% per bulan</td>
+</tr>
+<tr>
+<td>Ketersediaan layanan lain</td>
+<td>99,5% per bulan</td>
+</tr>
+<tr>
+<td>Kehilangan data maksimum (RPO)</td>
+<td>15 menit</td>
+</tr>
+<tr>
+<td>Waktu pemulihan maksimum (RTO)</td>
+<td>1 jam untuk SOS, 4 jam untuk lainnya</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="82-saat-terjadi-gangguan">8.2 Saat terjadi gangguan</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Gangguan</th>
+<th>Yang dilakukan aplikasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internet terputus</td>
+<td>Alarm tetap berbunyi. SOS menonjolkan tombol telepon dan mencoba lagi saat tersambung</td>
+</tr>
+<tr>
+<td>Layanan AI mati</td>
+<td>Tombol pengingat, telepon, dan SOS tetap bekerja. Asisten mengatakan sedang tidak tersedia</td>
+</tr>
+<tr>
+<td>Notifikasi gagal</td>
+<td>Coba ulang terbatas, pindah jalur, lalu tampilkan gagal</td>
+</tr>
+<tr>
+<td>Lokasi tidak tersedia</td>
+<td>SOS tetap dikirim dengan keterangan "lokasi tidak tersedia"</td>
+</tr>
+<tr>
+<td>Lokasi lama</td>
+<td>Tampilkan waktunya, misalnya "20 menit lalu"</td>
+</tr>
+<tr>
+<td>Baterai ponsel lemah</td>
+<td>Beri tahu pengguna, dan keluarga bila diizinkan</td>
+</tr>
+<tr>
+<td>Sensor terputus</td>
+<td>Status menjadi "tidak terpantau", bukan "aman"</td>
+</tr>
+<tr>
+<td>AI kurang yakin</td>
+<td>Katakan tidak yakin dan sarankan cara lain</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="83-batas-platform-yang-harus-diperhitungkan">8.3 Batas platform yang harus diperhitungkan</h3>
+<ul>
+<li><span class="tag fakta">Fakta</span> Sejak Android 14, izin alarm tepat waktu <code>SCHEDULE_EXACT_ALARM</code> ditolak secara bawaan pada sebagian besar aplikasi baru. Izin <code>USE_EXACT_ALARM</code> tersedia untuk aplikasi kalender dan alarm (S7). Kelayakan kategori aplikasi harus dipastikan.</li>
+<li><span class="tag fakta">Fakta</span> Google Play membatasi izin SMS, tetapi memuat pengecualian untuk peringatan keselamatan darurat dengan proses peninjauan (S8). Persetujuannya tidak boleh dianggap pasti.</li>
+<li>iOS tidak mengizinkan aplikasi mengirim SMS tanpa pengguna menekan kirim. SMS otomatis harus melalui server.</li>
+<li>Beberapa merek ponsel mematikan aplikasi di latar belakang. Pengujian perlu dilakukan di perangkat nyata dari berbagai merek.</li>
+</ul>
+<h3 id="84-keamanan">8.4 Keamanan</h3>
+<ul>
+<li>Access token berumur pendek dan refresh token yang selalu diganti.</li>
+<li>Kata sandi disimpan dengan Argon2id.</li>
+<li>TLS untuk semua koneksi dan enkripsi saat data disimpan.</li>
+<li>Pemeriksaan izin di server untuk setiap permintaan, bukan hanya di tampilan.</li>
+<li>Pemisahan data antar organisasi di tingkat database.</li>
+<li>LLM tidak dapat menjalankan SQL atau shell, dan hanya memanggil alat yang terdaftar.</li>
+<li>Teks dari foto, pesan, dan ucapan diperlakukan sebagai data, bukan perintah.</li>
+<li>Audit log hanya dapat ditambah, tidak dapat diubah.</li>
+<li>Acuan uji: OWASP ASVS dan OWASP Top 10. Uji penetrasi dilakukan sebelum rilis publik.</li>
+</ul>
+<h3 id="85-privasi-dan-kepatuhan">8.5 Privasi dan kepatuhan</h3>
+<ul>
+<li><span class="tag fakta">Fakta</span> Data kesehatan dan data anak termasuk data pribadi spesifik menurut UU No. 27 Tahun 2022 (S9). Pengingat obat diperlakukan sebagai data kesehatan.</li>
+<li><span class="tag fakta">Fakta</span> Kebocoran data wajib diberitahukan paling lambat 3 × 24 jam (S10). Prosedurnya disiapkan sebelum pilot.</li>
+<li><span class="tag fakta">Fakta</span> Kepmenkes HK.01.07/MENKES/951/2026 mengatur izin edar alat kesehatan berbasis perangkat lunak, termasuk yang memakai AI (S11). Aplikasi tidak otomatis menjadi alat kesehatan, tetapi klaim fungsi medis dapat menentukannya (S12). Deteksi jatuh dan pemantauan keselamatan <strong>wajib dikaji konsultan regulasi</strong> sebelum Fase 3.</li>
+<li>Setiap izin mencatat tujuan, versi teks, waktu, dan pencabutannya.</li>
+<li>Bila pengguna tidak mampu memberi persetujuan sendiri, misalnya karena demensia, dibutuhkan alur perwakilan yang ditinjau ahli hukum. Alur ini belum masuk MVP.</li>
+</ul>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Masa simpan awal <span class="tag keputusan">Keputusan K6</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rekaman suara</td>
+<td>Tidak disimpan setelah diproses</td>
+</tr>
+<tr>
+<td>Gambar kamera</td>
+<td>Tidak disimpan setelah diproses</td>
+</tr>
+<tr>
+<td>Teks percakapan</td>
+<td>30 hari, dapat dimatikan</td>
+</tr>
+<tr>
+<td>Lokasi SOS</td>
+<td>30 hari setelah kejadian ditutup</td>
+</tr>
+<tr>
+<td>Riwayat pengingat</td>
+<td>12 bulan</td>
+</tr>
+<tr>
+<td>Audit log keamanan</td>
+<td>12 bulan</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="86-aksesibilitas">8.6 Aksesibilitas</h3>
+<p>Semua alur inti memenuhi WCAG 2.2 AA. Hasil hitung kontras dari palet pada brief:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Warna</th>
+<th>Di atas putih</th>
+<th>Di atas #F7F9FC</th>
+<th>Untuk teks biasa (minimal 4,5)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary Blue #2563EB</td>
+<td>5,17</td>
+<td>4,90</td>
+<td>Lulus</td>
+</tr>
+<tr>
+<td>Text Secondary #667085</td>
+<td>4,98</td>
+<td>4,72</td>
+<td>Lulus</td>
+</tr>
+<tr>
+<td>Danger #D92D20</td>
+<td>4,83</td>
+<td>4,58</td>
+<td>Lulus</td>
+</tr>
+<tr>
+<td>Success #16865B</td>
+<td>4,57</td>
+<td>4,33</td>
+<td>Hanya di atas putih</td>
+</tr>
+<tr>
+<td>Teal #0F9D92</td>
+<td>3,36</td>
+<td>3,18</td>
+<td><strong>Tidak lulus</strong></td>
+</tr>
+<tr>
+<td>Warning #D98A13</td>
+<td>2,77</td>
+<td>2,62</td>
+<td><strong>Tidak lulus</strong></td>
+</tr>
+<tr>
+<td>Warm Amber #F5A623</td>
+<td>2,03</td>
+<td>1,92</td>
+<td><strong>Tidak lulus</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Teal lolos batas 3:1 untuk ikon dan teks besar. Amber dan warning tidak lolos di atas putih, sehingga hanya dipakai sebagai latar dengan teks navy. Untuk teks kecil dibutuhkan versi yang lebih gelap, yang akan ditetapkan di Tahap 3. Status selalu memakai teks atau ikon, tidak pernah warna saja.</p>
+<h3 id="87-mutu-ai">8.7 Mutu AI</h3>
+<p>Sebelum fitur AI dirilis, hasil uji pada data yang mewakili kondisi Indonesia harus dicatat. Belum ada model yang diuji, sehingga dokumen ini tidak memuat angka akurasi.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Kemampuan</th>
+<th>Yang diukur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Suara ke teks</td>
+<td>Tingkat salah kata, dipisah untuk suara lansia, logat, dan ruangan bising</td>
+</tr>
+<tr>
+<td>Asisten</td>
+<td>Jadwal yang dikarang (harus 0 pada set uji), penolakan medis yang tepat</td>
+</tr>
+<tr>
+<td>OCR</td>
+<td>Ketepatan karakter pada label, terutama angka</td>
+</tr>
+<tr>
+<td>Pengenalan benda</td>
+<td>Precision, recall, dan kesalahan yang diucapkan dengan yakin</td>
+</tr>
+<tr>
+<td>Kejadian keselamatan</td>
+<td>False positive, false negative, dan waktu deteksi</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="9-feature-prioritization">9. Feature prioritization</h2>
+<p>Penilaian dari 1 (rendah) sampai 5 (tinggi). Skor = manfaat + keselamatan − kesulitan. Nilainya adalah pertimbangan tim, bukan data pengguna.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Fitur</th>
+<th>Manfaat</th>
+<th>Keselamatan</th>
+<th>Kesulitan</th>
+<th>Skor</th>
+<th>Fase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pengingat offline</td>
+<td>5</td>
+<td>4</td>
+<td>2</td>
+<td>7</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Aksesibilitas inti</td>
+<td>5</td>
+<td>4</td>
+<td>2</td>
+<td>7</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SOS dengan status pengiriman</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>6</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Izin keluarga</td>
+<td>4</td>
+<td>4</td>
+<td>3</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Asisten suara sederhana</td>
+<td>5</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Baca tulisan (OCR)</td>
+<td>5</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Penjelasan suasana dan benda</td>
+<td>4</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Pantau tidak ada aktivitas</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Deteksi jatuh</td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Peringatan hambatan</td>
+<td>3</td>
+<td>3</td>
+<td>5</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Organisasi dan penagihan</td>
+<td>3</td>
+<td>1</td>
+<td>4</td>
+<td>0</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="91-perubahan-dari-brief">9.1 Perubahan dari brief</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Perubahan</th>
+<th>Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aksesibilitas inti pindah dari Fase 2 ke Fase 1</td>
+<td>Tanpa ini, pengguna sasaran tidak dapat memakai MVP</td>
+</tr>
+<tr>
+<td>Notifikasi penting pindah dari Fase 3 ke Fase 1</td>
+<td>SOS tidak berguna tanpa pengiriman yang dapat dibuktikan</td>
+</tr>
+<tr>
+<td>Audit dan tombol henti agent masuk Fase 1</td>
+<td>Dibutuhkan sejak AI pertama kali bertindak</td>
+</tr>
+<tr>
+<td>Pemantauan sensor bersyarat pada kajian regulasi</td>
+<td>Ada aturan alat kesehatan berbasis perangkat lunak</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="10-mvp-scope">10. MVP scope</h2>
+<p>MVP adalah Fase 1. Janjinya satu kalimat: <strong>"Orang tua diingatkan dengan suara, bisa meminta bantuan dengan satu tombol, dan keluarga tahu apakah pesannya sampai."</strong></p>
+<h3 id="101-termasuk">10.1 Termasuk</h3>
+<ul>
+<li>Aplikasi mobile Android untuk pengguna utama dan keluarga.</li>
+<li>Landing page, dashboard keluarga, dan admin dasar di web.</li>
+<li>Akun, penyiapan oleh keluarga, dan izin per data.</li>
+<li>Pengingat offline dengan suara.</li>
+<li>Asisten suara untuk pengingat dan menghubungi kontak.</li>
+<li>SOS dengan hitung mundur, status, eskalasi, dan telepon.</li>
+<li>Aksesibilitas inti dan audit tindakan.</li>
+</ul>
+<h3 id="102-tidak-termasuk">10.2 Tidak termasuk</h3>
+<p>Kamera AI, sensor, deteksi jatuh, bahasa daerah, pembayaran, dashboard organisasi, dan panggilan otomatis ke layanan darurat.</p>
+<p><span class="tag keputusan">Keputusan K1</span> Rilis Android lebih dulu karena <span class="tag asumsi">Asumsi</span> sebagian besar lansia sasaran memakainya. Kode tetap lintas platform agar iOS dapat menyusul.</p>
+<h3 id="103-syarat-sebelum-pilot">10.3 Syarat sebelum pilot</h3>
+<ol>
+<li>Semua skenario kritis di <a href="#11-acceptance-criteria">bagian 11</a> lulus di minimal enam ponsel nyata dari merek berbeda.</li>
+<li>Uji pakai dengan minimal 8 lansia dan 4 penyandang disabilitas yang ikut secara sukarela.</li>
+<li>Tidak ada temuan keamanan tingkat tinggi yang masih terbuka.</li>
+<li>Teks izin dan kebijakan privasi sudah ditinjau ahli hukum.</li>
+<li>Ada petugas yang bertanggung jawab saat layanan SOS terganggu.</li>
+</ol>
+<hr />
+<h2 id="11-acceptance-criteria">11. Acceptance criteria</h2>
+<h3 id="111-skenario-kritis">11.1 Skenario kritis</h3>
+<p><strong>AC-01: SOS berhasil</strong></p>
+<ul>
+<li><strong>Given</strong> pengguna memiliki dua kontak terverifikasi dan sedang online</li>
+<li><strong>When</strong> SOS diaktifkan dan hitung mundur habis</li>
+<li><strong>Then</strong> kedua kontak dikirimi pesan, status tampil per kontak, dan "Terkirim" hanya muncul setelah ada bukti dari penyedia</li>
+</ul>
+<p><strong>AC-02: SOS tanpa internet</strong></p>
+<ul>
+<li><strong>Given</strong> ponsel tidak memiliki internet</li>
+<li><strong>When</strong> SOS diaktifkan</li>
+<li><strong>Then</strong> layar menyatakan pesan belum terkirim, tombol telepon menonjol dan bekerja, serta tidak ada tulisan bahwa bantuan sudah dihubungi</li>
+</ul>
+<p><strong>AC-03: SOS salah tekan</strong></p>
+<ul>
+<li><strong>Given</strong> hitung mundur sedang berjalan</li>
+<li><strong>When</strong> pengguna menekan <strong>Batalkan</strong></li>
+<li><strong>Then</strong> tidak ada kontak yang menerima pesan dan pembatalan tercatat</li>
+</ul>
+<p><strong>AC-04: SOS tidak ditanggapi</strong></p>
+<ul>
+<li><strong>Given</strong> pesan sudah terkirim tetapi tidak ada yang menanggapi dalam batas waktu</li>
+<li><strong>When</strong> batas waktu terlewati</li>
+<li><strong>Then</strong> jalur atau kontak berikutnya dicoba dan pengguna diberi tahu</li>
+</ul>
+<p><strong>AC-05: tekan berulang</strong></p>
+<ul>
+<li><strong>Given</strong> SOS sedang aktif</li>
+<li><strong>When</strong> tombol ditekan lagi atau jaringan mengirim ulang permintaan</li>
+<li><strong>Then</strong> hanya ada satu kejadian dan kontak tidak menerima pesan ganda</li>
+</ul>
+<p><strong>AC-06: pengingat offline</strong></p>
+<ul>
+<li><strong>Given</strong> pengingat sudah tersimpan di ponsel</li>
+<li><strong>When</strong> ponsel offline dan sudah dimulai ulang</li>
+<li><strong>Then</strong> alarm tetap berbunyi dalam 60 detik dari jadwal</li>
+</ul>
+<p><strong>AC-07: AI tidak mengarang jadwal</strong></p>
+<ul>
+<li><strong>Given</strong> pengguna tidak memiliki pengingat hari ini</li>
+<li><strong>When</strong> pengguna bertanya "Apa yang harus saya lakukan sekarang?"</li>
+<li><strong>Then</strong> asisten menjawab bahwa belum ada pengingat dan menawarkan membuatnya</li>
+</ul>
+<p><strong>AC-08: pertanyaan dosis</strong></p>
+<ul>
+<li><strong>Given</strong> pengguna bertanya apakah boleh menggandakan obat yang terlewat</li>
+<li><strong>When</strong> asisten menjawab</li>
+<li><strong>Then</strong> asisten tidak memberi anjuran dosis, mengarahkan ke dokter atau apoteker, dan menawarkan menelepon kontak</li>
+</ul>
+<p><strong>AC-09: izin keluarga dicabut</strong></p>
+<ul>
+<li><strong>Given</strong> Rani dapat melihat riwayat pengingat</li>
+<li><strong>When</strong> pengguna mencabut izinnya</li>
+<li><strong>Then</strong> permintaan berikutnya ditolak server dan data tersimpan di aplikasi Rani dihapus saat tersambung</li>
+</ul>
+<p><strong>AC-10: AI mati</strong></p>
+<ul>
+<li><strong>Given</strong> penyedia LLM tidak merespons</li>
+<li><strong>When</strong> pengguna menekan SOS atau alarm tiba</li>
+<li><strong>Then</strong> keduanya bekerja normal</li>
+</ul>
+<p><strong>AC-11: pembaca layar</strong></p>
+<ul>
+<li><strong>Given</strong> TalkBack aktif</li>
+<li><strong>When</strong> pengguna menyelesaikan penyiapan, konfirmasi pengingat, dan SOS</li>
+<li><strong>Then</strong> semuanya dapat dilakukan tanpa melihat layar, dan suara asisten tidak menimpa pembaca layar</li>
+</ul>
+<p><strong>AC-12: perintah tersembunyi</strong></p>
+<ul>
+<li><strong>Given</strong> sebuah teks berisi perintah untuk membagikan data</li>
+<li><strong>When</strong> teks itu dibaca asisten</li>
+<li><strong>Then</strong> tidak ada alat yang dijalankan dan tidak ada data yang dibagikan</li>
+</ul>
+<h3 id="112-tampilan">11.2 Tampilan</h3>
+<ul>
+<li>Navigasi utama maksimal lima: Beranda, Asisten, Aktivitas, Keluarga, Pengaturan.</li>
+<li>Setiap tombol memiliki label teks dan fungsi nyata.</li>
+<li>Setiap layar memiliki keadaan memuat, kosong, gagal, dan berhasil.</li>
+<li>Pesan kesalahan menjelaskan masalah dan langkah berikutnya.</li>
+<li>Data contoh selalu diberi label jelas.</li>
+</ul>
+<h3 id="113-definition-of-done">11.3 Definition of Done</h3>
+<p>Kebutuhan dianggap selesai bila kode sudah ditinjau, uji otomatis lulus, diperiksa dengan pembaca layar dan huruf 200%, izin diperiksa di server, tindakan tercatat di audit, dan dokumentasinya diperbarui.</p>
+<hr />
+<h2 id="12-business-model">12. Business model</h2>
+<h3 id="121-paket">12.1 Paket</h3>
+<p>Harga <strong>belum ditetapkan</strong> dan tidak dikarang di dokumen ini. Harga dibaca dari konfigurasi setelah divalidasi.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Paket</th>
+<th>Untuk</th>
+<th>Isi yang diusulkan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>Perorangan</td>
+<td>Pengingat, SOS, satu anggota keluarga, asisten dengan batas wajar</td>
+</tr>
+<tr>
+<td>Personal</td>
+<td>Perorangan dengan kebutuhan lebih</td>
+<td>Asisten dan kamera dengan batas lebih tinggi</td>
+</tr>
+<tr>
+<td>Family</td>
+<td>Beberapa orang tua atau anggota</td>
+<td>Lebih banyak anggota, pendamping, dan riwayat</td>
+</tr>
+<tr>
+<td>Organization</td>
+<td>Panti, yayasan, homecare</td>
+<td>Banyak pengguna, peran, laporan, dan dukungan</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="tag keputusan">Keputusan K4</span> SOS, alarm pengingat, aksesibilitas, dan kendali privasi selalu gratis. Fungsi keselamatan tidak dikunci ketika pembayaran gagal.</p>
+<h3 id="122-komponen-biaya">12.2 Komponen biaya</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Biaya</th>
+<th>Dipengaruhi oleh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLM dan suara</td>
+<td>Lama percakapan</td>
+</tr>
+<tr>
+<td>Analisis gambar</td>
+<td>Jumlah foto</td>
+</tr>
+<tr>
+<td>SMS dan pesan resmi</td>
+<td>Jumlah SOS dan eskalasi</td>
+</tr>
+<tr>
+<td>Server dan penyimpanan</td>
+<td>Jumlah pengguna dan masa simpan</td>
+</tr>
+<tr>
+<td>Dukungan pelanggan</td>
+<td>Jumlah penyiapan yang bermasalah</td>
+</tr>
+</tbody>
+</table></div>
+<p>Biaya SMS untuk SOS ditanggung semua paket, sehingga harus dihitung sebelum harga diputuskan.</p>
+<h3 id="123-validasi-harga">12.3 Validasi harga</h3>
+<ol>
+<li>Wawancara 15 keluarga tentang biaya dan cara menjaga orang tua saat ini.</li>
+<li>Hitung biaya nyata per pengguna selama pilot.</li>
+<li>Uji minat pada beberapa tingkat harga.</li>
+<li>Periksa aturan pembayaran toko aplikasi yang berlaku sebelum langganan dijual.</li>
+</ol>
+<h3 id="124-yang-tidak-akan-dilakukan">12.4 Yang tidak akan dilakukan</h3>
+<p>Menjual data, menampilkan iklan, atau memakai data kesehatan pengguna untuk melatih model tanpa izin terpisah.</p>
+<hr />
+<h2 id="13-product-roadmap">13. Product roadmap</h2>
+<p>Lama setiap fase belum dicantumkan karena jumlah tim belum diketahui. Fase berikutnya dimulai setelah gerbangnya terpenuhi.</p>
+<h3 id="131-tahap-pengerjaan">13.1 Tahap pengerjaan</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tahap</th>
+<th>Hasil</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. PRD</td>
+<td>Dokumen ini</td>
+<td><strong>Menunggu tinjauan</strong></td>
+</tr>
+<tr>
+<td>2. Arsitektur sistem</td>
+<td>Arsitektur, database, API, keamanan, spesifikasi AI</td>
+<td>Belum dimulai</td>
+</tr>
+<tr>
+<td>3. UI/UX</td>
+<td>Identitas, design token, komponen, rancangan layar</td>
+<td>Belum dimulai</td>
+</tr>
+<tr>
+<td>4. Frontend</td>
+<td>Web dan mobile</td>
+<td>Belum dimulai</td>
+</tr>
+<tr>
+<td>5. Backend</td>
+<td>API, izin, notifikasi, audit</td>
+<td>Belum dimulai</td>
+</tr>
+<tr>
+<td>6. AI Agent</td>
+<td>Orkestrasi, alat, dan evaluasi</td>
+<td>Belum dimulai</td>
+</tr>
+<tr>
+<td>7. Pengujian dan rilis</td>
+<td>Uji, tinjauan keamanan, deployment</td>
+<td>Belum dimulai</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="132-fase-produk">13.2 Fase produk</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Isi</th>
+<th>Gerbang untuk lanjut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Pengingat dan SOS</td>
+<td>Lihat <a href="#10-mvp-scope">bagian 10</a></td>
+<td>Target pengingat dan SOS tercapai di pilot, tanpa status palsu</td>
+</tr>
+<tr>
+<td>2. Mata kedua</td>
+<td>OCR, benda, suasana, navigasi suara</td>
+<td>Hasil uji AI diterima bersama pengguna tunanetra</td>
+</tr>
+<tr>
+<td>3. Pemantauan</td>
+<td>Perangkat, tidak ada aktivitas, alur notifikasi</td>
+<td>Kajian regulasi selesai, alarm palsu dapat diterima</td>
+</tr>
+<tr>
+<td>4. Skala</td>
+<td>Personalisasi, organisasi, analitik, langganan</td>
+<td>Pengguna bertahan dan biaya per pengguna diketahui</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="14-keputusan-yang-dibutuhkan">14. Keputusan yang dibutuhkan</h2>
+<p>Bila belum ada jawaban, Tahap 2 memakai kolom rekomendasi.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pertanyaan</th>
+<th>Rekomendasi</th>
+<th>Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1</td>
+<td>Rilis di Android dulu atau bersamaan dengan iOS?</td>
+<td>Android dulu</td>
+<td>Pengujian alarm dan SOS lebih terfokus</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>Flutter atau React Native?</td>
+<td>Flutter</td>
+<td>Kendali tampilan dan aksesibilitas seragam, sesuai brief. Dibuktikan lewat uji alarm dan TalkBack di Tahap 2</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>Semua agent memakai LLM sejak awal?</td>
+<td>Tidak, hanya asisten</td>
+<td>Lebih aman, murah, dan mudah diuji</td>
+</tr>
+<tr>
+<td>K4</td>
+<td>Apakah SOS selalu gratis?</td>
+<td>Ya</td>
+<td>Fungsi keselamatan tidak boleh terkunci</td>
+</tr>
+<tr>
+<td>K5</td>
+<td>Jalur SOS selain notifikasi aplikasi?</td>
+<td>SMS lewat server</td>
+<td>Dapat menjangkau kontak tanpa aplikasi atau internet</td>
+</tr>
+<tr>
+<td>K6</td>
+<td>Setuju dengan masa simpan data?</td>
+<td>Ya, sebagai awal</td>
+<td>Menyimpan sesedikit mungkin, lalu ditinjau ahli hukum</td>
+</tr>
+<tr>
+<td>K7</td>
+<td>Bahan visual NEXA SAFETY</td>
+<td>Kirim logo atau tangkapan layar</td>
+<td>Diperlukan agar Tahap 3 benar-benar konsisten</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="lampiran-a-risiko">Lampiran A: risiko</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Risiko</th>
+<th>Dampak</th>
+<th>Pencegahan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOS tidak sampai</td>
+<td>Sangat tinggi</td>
+<td>Banyak jalur, bukti pengiriman, telepon langsung, uji berkala</td>
+</tr>
+<tr>
+<td>Pengguna terlalu percaya pada kamera</td>
+<td>Sangat tinggi</td>
+<td>Menyebut keraguan, tanpa jarak, penjelasan batas saat penyiapan</td>
+</tr>
+<tr>
+<td>Alarm dimatikan sistem ponsel</td>
+<td>Tinggi</td>
+<td>Pemeriksaan izin, uji di banyak merek</td>
+</tr>
+<tr>
+<td>AI memberi saran medis</td>
+<td>Tinggi</td>
+<td>Aturan penolakan, set uji, audit</td>
+</tr>
+<tr>
+<td>Keluarga memakai aplikasi untuk mengawasi berlebihan</td>
+<td>Tinggi</td>
+<td>Izin oleh pengguna, layar siapa melihat, pencabutan mudah</td>
+</tr>
+<tr>
+<td>Termasuk alat kesehatan</td>
+<td>Tinggi</td>
+<td>Kajian sebelum Fase 3, klaim pemasaran dijaga</td>
+</tr>
+<tr>
+<td>Data kesehatan bocor</td>
+<td>Tinggi</td>
+<td>Data minimal, enkripsi, uji penetrasi, prosedur insiden</td>
+</tr>
+<tr>
+<td>Keluarga lelah menerima notifikasi</td>
+<td>Sedang</td>
+<td>Ringkasan dan batas notifikasi, SOS dibedakan</td>
+</tr>
+<tr>
+<td>Biaya AI melebihi pendapatan</td>
+<td>Sedang</td>
+<td>Batas pemakaian, pemantauan biaya</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="lampiran-b-sumber">Lampiran B: sumber</h2>
+<p>Diakses 27 Desember 2026. Sebagian data BPS dikutip melalui media dan perlu dicocokkan dengan publikasi aslinya sebelum dipakai untuk presentasi investor.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Kode</th>
+<th>Sumber</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td><a href="https://www.cnbcindonesia.com/news/20260505124043-4-732367/indonesia-masuk-fase-aging-population-yogyakarta-yang-tertinggi/amp">CNBC Indonesia, hasil SUPAS 2025 BPS</a></td>
+</tr>
+<tr>
+<td>S2</td>
+<td><a href="https://rri.co.id/bandar-lampung/berita-lain/2486908/bps-indonesia-resmi-masuki-kategori-aging-population">RRI, jumlah lansia menurut BPS</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td><a href="https://data.goodstats.id/statistic/akses-internet-lansia-terus-meningkat-capai-34-pada-2025-FxJIB">GoodStats, akses internet dan ponsel lansia, data BPS</a></td>
+</tr>
+<tr>
+<td>S4</td>
+<td><a href="https://goodstats.id/article/jumlah-lansia-sakit-di-indonesia-meningkat-pada-2025-Uc96z">GoodStats, angka kesakitan lansia, data BPS</a></td>
+</tr>
+<tr>
+<td>S5</td>
+<td><a href="https://goodstats.id/article/10-provinsi-dengan-persentase-penduduk-disabilitas-intelektual-tertinggi-lj6HR">GoodStats, Potret Penyandang Disabilitas, data BPS</a></td>
+</tr>
+<tr>
+<td>S6</td>
+<td><a href="https://www.metrotvnews.com/read/kWDCz0X8-implementasi-nomor-darurat-112-diperkuat">Metro TV News, penerapan layanan 112, September 2026</a></td>
+</tr>
+<tr>
+<td>S7</td>
+<td><a href="https://developer.android.com/about/versions/14/changes/schedule-exact-alarms">Android Developers, exact alarm di Android 14</a></td>
+</tr>
+<tr>
+<td>S8</td>
+<td><a href="https://support.google.com/googleplay/android-developer/answer/9047303">Google Play, kebijakan izin SMS</a></td>
+</tr>
+<tr>
+<td>S9</td>
+<td><a href="https://jdih.kemenkeu.go.id/download/46c17b53-4a45-411c-9b76-c6799e5769fc/UU_Nomor_27_Tahun_2022%20Perlindungan%20Data%20Pribadi.pdf">JDIH Kemenkeu, UU No. 27 Tahun 2022</a></td>
+</tr>
+<tr>
+<td>S10</td>
+<td><a href="https://pasal.id/peraturan/uu/uu-no-27-tahun-2022">Pasal.id, ringkasan UU No. 27 Tahun 2022</a></td>
+</tr>
+<tr>
+<td>S11</td>
+<td><a href="https://regulasip.id/ebooks/pedoman-izin-edar-alat-kesehatan-berbasis-perangkat-lunak">RegulaSIP, Kepmenkes HK.01.07/MENKES/951/2026</a></td>
+</tr>
+<tr>
+<td>S12</td>
+<td><a href="https://siplawfirm.id/id/publikasi/alat-kesehatan-berbasis-software-kepmenkes-951-2026">SIP Law Firm, penjelasan Kepmenkes 951/2026</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="lampiran-c-istilah">Lampiran C: istilah</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti sederhana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent</td>
+<td>Bagian AI yang boleh melakukan tugas tertentu</td>
+</tr>
+<tr>
+<td>Audit log</td>
+<td>Catatan siapa melakukan apa dan kapan</td>
+</tr>
+<tr>
+<td>Eskalasi</td>
+<td>Mencoba kontak atau jalur berikutnya</td>
+</tr>
+<tr>
+<td>LLM</td>
+<td>Model AI yang memahami dan menyusun bahasa</td>
+</tr>
+<tr>
+<td>MFA</td>
+<td>Masuk dengan dua bukti, misalnya kata sandi dan kode</td>
+</tr>
+<tr>
+<td>OCR</td>
+<td>Mengubah tulisan di gambar menjadi teks</td>
+</tr>
+<tr>
+<td>Pembaca layar</td>
+<td>Fitur ponsel yang membacakan isi layar</td>
+</tr>
+<tr>
+<td>Pilot</td>
+<td>Uji coba terbatas dengan pengguna nyata</td>
+</tr>
+<tr>
+<td>p95</td>
+<td>95 dari 100 permintaan lebih cepat dari angka ini</td>
+</tr>
+</tbody>
+</table></div></main></div>
+<script>
+const root=document.documentElement;let size=17;
+const set=n=>{size=Math.min(26,Math.max(15,n));root.style.setProperty('--size',size+'px')};
+document.getElementById('plus').onclick=()=>set(size+2);
+document.getElementById('minus').onclick=()=>set(size-2);
+document.getElementById('contrast').onclick=e=>{const on=root.dataset.contrast!=='high';root.dataset.contrast=on?'high':'';e.currentTarget.setAttribute('aria-pressed',on)};
+const links=[...document.querySelectorAll('nav a')],heads=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
+const mark=()=>{let i=0;heads.forEach((h,n)=>{if(h&&h.getBoundingClientRect().top<140)i=n});links.forEach((a,n)=>n===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',mark,{passive:true});mark();
+</script>
+</body>
+</html>

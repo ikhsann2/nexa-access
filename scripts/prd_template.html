@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRD NEXA ACCESS AGENT</title>
+<style>
+:root{--navy:#101828;--blue:#2563eb;--soft:#eaf2ff;--teal:#0b7168;--softteal:#e6f6f3;--bg:#f7f9fc;--surface:#fff;--text:#1d2939;--muted:#596579;--line:#d9e0ea;--size:17px}
+html{scroll-behavior:smooth;font-size:var(--size);scroll-padding-top:4.5rem}
+html[data-contrast=high]{--bg:#fff;--text:#000;--muted:#222;--line:#444;--blue:#0b3fb8;--teal:#00483f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Geist,"Segoe UI",system-ui,sans-serif;line-height:1.65}
+a{color:var(--blue);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.7rem 1rem;z-index:9}
+header.bar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 1.5rem}
+.brand{font-weight:700}
+.tools{display:flex;gap:.5rem}
+button{min-height:44px;min-width:44px;font:inherit;font-size:.88rem;color:#fff;background:transparent;border:1px solid #66758f;border-radius:8px;padding:0 .8rem;cursor:pointer}
+button:hover{background:#25324a}header :focus-visible{outline-color:#fff}
+.hero{background:var(--navy);color:#fff;padding:4rem 1.5rem 3.5rem}
+.hero>div{max-width:76rem;margin:auto}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;letter-spacing:-.025em;margin:0 0 1rem;max-width:17ch;text-wrap:balance}
+.hero p{max-width:54ch;font-size:1.1rem;color:#d5deeb;margin:0}
+.layout{max-width:79rem;margin:auto;padding:2.5rem 1.5rem 5rem;display:grid;grid-template-columns:15rem minmax(0,1fr);gap:3.5rem}
+nav{position:sticky;top:5rem;align-self:start;max-height:calc(100vh - 6rem);overflow:auto;font-size:.88rem}
+nav ul{list-style:none;margin:0;padding:0}
+nav a{display:block;padding:.38rem .7rem;color:var(--muted);text-decoration:none;border-radius:6px}
+nav a:hover{color:var(--text);background:var(--soft)}
+nav a[aria-current]{color:var(--blue);background:var(--soft);font-weight:600}
+main>p,main>ul,main>ol,main>blockquote{max-width:70ch}
+h2{font-size:1.85rem;line-height:1.2;letter-spacing:-.02em;margin:3.6rem 0 1rem;color:var(--navy)}
+h3{font-size:1.2rem;margin:2.2rem 0 .6rem;color:var(--navy)}
+hr{display:none}li{margin:.3rem 0}
+blockquote{margin:1.5rem 0;padding:1.1rem 1.3rem;background:var(--softteal);border-radius:10px;font-size:1.1rem}blockquote p{margin:0}
+.table{overflow-x:auto;margin:1.1rem 0 1.6rem;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:.65rem .9rem;border-bottom:1px solid var(--line);min-width:6.5rem}
+th{color:var(--navy);background:#f0f4fa}tr:last-child td{border-bottom:0}
+td:first-child{min-width:7rem}
+code{background:var(--soft);padding:.1em .35em;border-radius:4px;font-size:.9em;overflow-wrap:anywhere}
+figure{margin:1.2rem 0;padding:1.3rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-x:auto;text-align:center}
+figure svg{max-width:100%;height:auto;max-height:46rem}
+.tag{display:inline-block;font-size:.76rem;font-weight:650;padding:.08rem .5rem;border-radius:5px;background:var(--soft);color:#1d4fbf}
+.tag.fakta{background:var(--softteal);color:var(--teal)}.tag.asumsi{background:#fff1d6;color:#7a4700}.tag.keputusan{background:var(--navy);color:#fff}
+@media(max-width:900px){.layout{display:block;padding-top:1.5rem}nav{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:1rem}.hero{padding:2.5rem 1.5rem}}
+@media(max-width:560px){header.bar{padding:.6rem 1rem;flex-wrap:wrap}h2{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header.bar,nav{display:none}.layout{display:block;padding:0}.hero{background:none;color:#000;padding:0}.hero p{color:#000}}
+</style>
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="bar"><span class="brand">NEXA ACCESS</span>
+<div class="tools" role="group" aria-label="Pengaturan tampilan">
+<button id="minus" aria-label="Perkecil huruf">A−</button><button id="plus" aria-label="Perbesar huruf">A+</button><button id="contrast" aria-pressed="false">Kontras tinggi</button></div></header>
+<div class="hero"><div><h1>Product Requirements Document</h1><p>Asisten harian yang membantu lansia dan penyandang disabilitas hidup lebih mandiri, aman, dan tetap terhubung dengan keluarga.</p></div></div>
+<div class="layout"><nav aria-label="Daftar isi"><ul>{{NAV}}</ul></nav><main id="isi">{{BODY}}</main></div>
+<script>
+const root=document.documentElement;let size=17;
+const set=n=>{size=Math.min(26,Math.max(15,n));root.style.setProperty('--size',size+'px')};
+document.getElementById('plus').onclick=()=>set(size+2);
+document.getElementById('minus').onclick=()=>set(size-2);
+document.getElementById('contrast').onclick=e=>{const on=root.dataset.contrast!=='high';root.dataset.contrast=on?'high':'';e.currentTarget.setAttribute('aria-pressed',on)};
+const links=[...document.querySelectorAll('nav a')],heads=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
+const mark=()=>{let i=0;heads.forEach((h,n)=>{if(h&&h.getBoundingClientRect().top<140)i=n});links.forEach((a,n)=>n===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',mark,{passive:true});mark();
+</script>
+</body>
+</html>

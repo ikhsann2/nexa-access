@@ -1,0 +1,21 @@
+# Rahasia
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependensi dan hasil build
+node_modules/
+.next/
+dist/
+build/
+__pycache__/
+.venv/
+.dart_tool/
+
+# Sistem dan editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
