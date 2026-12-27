@@ -6,7 +6,7 @@
 | Kategori | AI-powered Daily Living Assistant Platform |
 | Tagline | Technology That Makes Everyday Life Easier, Safer, and More Independent. |
 | Tahap | 1 dari 7: Product Requirement Document |
-| Versi | 0.1, draf untuk ditinjau |
+| Versi | 0.2, dipakai sebagai acuan implementasi |
 | Tanggal | 27 Desember 2026 |
 
 **Cara membaca penanda**
@@ -718,13 +718,13 @@ Lama setiap fase belum dicantumkan karena jumlah tim belum diketahui. Fase berik
 
 | Tahap | Hasil | Status |
 |---|---|---|
-| 1. PRD | Dokumen ini | **Menunggu tinjauan** |
-| 2. Arsitektur sistem | Arsitektur, database, API, keamanan, spesifikasi AI | Belum dimulai |
-| 3. UI/UX | Identitas, design token, komponen, rancangan layar | Belum dimulai |
-| 4. Frontend | Web dan mobile | Belum dimulai |
-| 5. Backend | API, izin, notifikasi, audit | Belum dimulai |
-| 6. AI Agent | Orkestrasi, alat, dan evaluasi | Belum dimulai |
-| 7. Pengujian dan rilis | Uji, tinjauan keamanan, deployment | Belum dimulai |
+| 1. PRD | Dokumen ini | Selesai |
+| 2. Arsitektur sistem | Arsitektur, database, API, keamanan, spesifikasi AI | Versi pertama selesai |
+| 3. UI/UX | Identitas, design token, komponen, rancangan layar | Versi pertama selesai, belum diuji pengguna |
+| 4. Frontend | Web dan mobile | Web berjalan. Mobile belum diuji di ponsel nyata |
+| 5. Backend | API, izin, notifikasi, audit | Berjalan |
+| 6. AI Agent | Orkestrasi, alat, dan evaluasi | Berjalan. LLM menunggu API key |
+| 7. Pengujian dan rilis | Uji, tinjauan keamanan, deployment | Uji otomatis selesai. Uji pengguna dan penetrasi belum |
 
 ### 13.2 Fase produk
 
@@ -744,7 +744,7 @@ Bila belum ada jawaban, Tahap 2 memakai kolom rekomendasi.
 | # | Pertanyaan | Rekomendasi | Alasan |
 |---|---|---|---|
 | K1 | Rilis di Android dulu atau bersamaan dengan iOS? | Android dulu | Pengujian alarm dan SOS lebih terfokus |
-| K2 | Flutter atau React Native? | Flutter | Kendali tampilan dan aksesibilitas seragam, sesuai brief. Dibuktikan lewat uji alarm dan TalkBack di Tahap 2 |
+| K2 | Flutter atau React Native? | **Dipilih: React Native (Expo)** | Satu bahasa dengan website dan dapat diperiksa serta dibundel di lingkungan pengembangan yang tersedia. Alarm dan TalkBack masih harus dibuktikan di ponsel nyata |
 | K3 | Semua agent memakai LLM sejak awal? | Tidak, hanya asisten | Lebih aman, murah, dan mudah diuji |
 | K4 | Apakah SOS selalu gratis? | Ya | Fungsi keselamatan tidak boleh terkunci |
 | K5 | Jalur SOS selain notifikasi aplikasi? | SMS lewat server | Dapat menjangkau kontak tanpa aplikasi atau internet |

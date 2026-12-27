@@ -1,0 +1,6 @@
+{
+  "name": "nexa-access",
+  "private": true,
+  "scripts": { "start": "node scripts/run.mjs", "setup": "node scripts/run.mjs setup" },
+  "dependencies": { "embedded-postgres": "18.7.0-beta.19" }
+}

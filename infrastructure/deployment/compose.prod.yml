@@ -1,0 +1,12 @@
+# docker compose -f docker-compose.yml -f infrastructure/deployment/compose.prod.yml up -d --build
+services:
+  api:
+    environment: { ENVIRONMENT: production, WEB_URL: "https://${DOMAIN:?isi DOMAIN}", PUBLIC_API_URL: "https://${DOMAIN}" }
+  caddy:
+    image: caddy:2
+    environment: { DOMAIN: "${DOMAIN:?isi DOMAIN}" }
+    ports: ["80:80", "443:443"]
+    volumes: [./infrastructure/deployment/Caddyfile:/etc/caddy/Caddyfile:ro, caddy:/data]
+    depends_on: [web, api]
+    restart: unless-stopped
+volumes: { caddy: {} }

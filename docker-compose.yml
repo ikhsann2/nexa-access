@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17
+    environment: { POSTGRES_USER: nexa, POSTGRES_PASSWORD: "${DB_PASSWORD:-nexa}", POSTGRES_DB: nexa }
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U nexa"], interval: 5s, retries: 10 }
+  api:
+    build: { context: ., dockerfile: infrastructure/docker/api.Dockerfile }
+    env_file: backend/.env
+    environment: { DATABASE_URL: "postgresql+psycopg://nexa:${DB_PASSWORD:-nexa}@db:5432/nexa" }
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["127.0.0.1:8000:8000"]
+    restart: unless-stopped
+  web:
+    build: { context: ., dockerfile: infrastructure/docker/web.Dockerfile, args: { NEXT_PUBLIC_WS_URL: "${WS_URL:-ws://localhost:8000}", NEXT_PUBLIC_SITE_URL: "${SITE_URL:-http://localhost:3000}" } }
+    depends_on: [api]
+    ports: ["127.0.0.1:3000:3000"]
+    restart: unless-stopped
+volumes: { db: {} }

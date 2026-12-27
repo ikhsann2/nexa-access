@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "NEXA ACCESS",
+    "slug": "nexa-access",
+    "scheme": "nexaaccess",
+    "version": "0.1.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "id.nexa.access"
+    },
+    "android": {
+      "package": "id.nexa.access",
+      "adaptiveIcon": { "backgroundColor": "#101828", "foregroundImage": "./assets/adaptive.png" },
+      "permissions": ["android.permission.USE_EXACT_ALARM", "android.permission.RECEIVE_BOOT_COMPLETED", "android.permission.VIBRATE"]
+    },
+    "web": { "favicon": "./assets/icon.png" },
+    "plugins": [
+      "expo-secure-store",
+      ["expo-notifications", { "color": "#2563EB" }],
+      ["expo-image-picker", { "cameraPermission": "NEXA memakai kamera untuk membacakan tulisan yang Anda foto.", "photosPermission": "NEXA membuka foto yang Anda pilih untuk dibacakan.", "microphonePermission": false }],
+      ["expo-location", { "locationWhenInUsePermission": "NEXA mengambil lokasi hanya saat Anda mengaktifkan SOS." }],
+      ["expo-speech-recognition", { "microphonePermission": "NEXA mendengarkan saat Anda menekan tombol bicara.", "speechRecognitionPermission": "Ucapan Anda diubah menjadi teks agar bisa dijawab." }]
+    ]
+  }
+}

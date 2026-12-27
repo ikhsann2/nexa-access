@@ -19,3 +19,13 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# Data lokal dan hasil uji
+.data/
+*.tsbuildinfo
+next-env.d.ts
+.expo/
+test-results/
+playwright-report/
+.pytest_cache/
+.ruff_cache/

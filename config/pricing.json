@@ -1,0 +1,10 @@
+{
+  "currency": "IDR",
+  "note": "Harga belum ditetapkan. Isi price_monthly setelah harga divalidasi.",
+  "plans": [
+    { "id": "free", "name": "Free", "for": "Untuk satu orang", "price_monthly": 0, "features": ["Pengingat bersuara", "SOS dan kontak darurat", "Izin keluarga", "Semua pengaturan aksesibilitas"] },
+    { "id": "personal", "name": "Personal", "for": "Untuk kebutuhan lebih", "price_monthly": null, "features": ["Semua isi Free", "Batas asisten AI lebih tinggi", "Batas asisten kamera lebih tinggi"] },
+    { "id": "family", "name": "Family", "for": "Untuk keluarga besar", "price_monthly": null, "features": ["Semua isi Personal", "Beberapa pengguna utama", "Pendamping dengan masa tugas"] },
+    { "id": "organization", "name": "Organization", "for": "Untuk panti dan homecare", "price_monthly": null, "features": ["Banyak pengguna", "Peran petugas", "Dukungan penerapan"] }
+  ]
+}

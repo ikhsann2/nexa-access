@@ -2,21 +2,36 @@
 
 **Technology That Makes Everyday Life Easier, Safer, and More Independent.**
 
-![Tahap](https://img.shields.io/badge/tahap-1%20dari%207%3A%20PRD-2563EB)
-![Status](https://img.shields.io/badge/status-menunggu%20tinjauan-F5A623)
+![Status](https://img.shields.io/badge/status-uji%20coba-2563EB)
+![Uji](https://img.shields.io/badge/uji%20backend-68%20lulus-16865B)
 ![Bahasa](https://img.shields.io/badge/dokumen-Bahasa%20Indonesia-101828)
 
 Bayangkan seorang ibu berusia 71 tahun yang tinggal sendiri. Ponselnya mengingatkan jadwal dengan suara. Saat butuh bantuan, ia menekan satu tombol besar. Anaknya di kota lain langsung menerima kabar, dan sang ibu tahu apakah pesannya benar-benar sampai.
 
 Itulah yang ingin dibangun NEXA ACCESS: asisten harian untuk **lansia dan penyandang disabilitas**, bukan sekadar chatbot.
 
-> **Status saat ini:** baru dokumen perencanaan (PRD). Aplikasinya **belum dibuat** dan belum bisa dipakai.
+> **Status saat ini:** website, API, database, dan mesin AI sudah berjalan. Aplikasi ponsel sudah dibuat tetapi belum diuji di ponsel nyata. **Belum siap dipakai untuk keadaan darurat sungguhan.** [Rincian status](docs/STATUS.md)
 
-![Halaman PRD NEXA ACCESS](docs/images/prd.png)
+![Halaman depan NEXA ACCESS](docs/images/beranda.jpg)
+
+![Beranda, asisten, SOS, dan asisten kamera](docs/images/ponsel.jpg)
+
+| Keluarga melihat yang dibagikan | SOS muncul di layar keluarga |
+|---|---|
+| ![Dashboard keluarga](docs/images/keluarga.jpg) | ![SOS masuk](docs/images/sos-keluarga.jpg) |
+
+## Coba sendiri
+
+Pasang [Node.js 20+](https://nodejs.org) dan [Python 3.11+](https://python.org), lalu:
+
+- **Windows:** klik dua kali `jalankan.bat`
+- **macOS atau Linux:** `node scripts/run.mjs`
+
+Browser akan membuka <http://localhost:3100>. Database ikut terpasang, jadi tidak perlu Docker. [Panduan lengkap](docs/PANDUAN.md)
 
 ## Siapa yang dibantu
 
-| Pengguna | Bantuan yang direncanakan |
+| Pengguna | Bantuan |
 |---|---|
 | Lansia | Pengingat bersuara, tombol SOS, tampilan sederhana |
 | Tunanetra | Kamera yang membacakan tulisan dan menjelaskan benda |
@@ -46,17 +61,17 @@ flowchart LR
 
 ## Teknologi
 
-Semua teknologi berikut **direncanakan** dan akan dipastikan di Tahap 2.
-
 | Bagian | Teknologi | Kegunaan |
 |---|---|---|
-| Aplikasi mobile | Flutter | Aplikasi untuk pengguna dan keluarga |
-| Website | React, TypeScript, Framer Motion | Landing page, dashboard keluarga, admin |
-| Backend | Python, FastAPI, SQLAlchemy | Aturan bisnis dan API |
-| Data | PostgreSQL, Redis | Penyimpanan dan antrean |
-| AI | LLM, speech-to-text, text-to-speech, OCR, computer vision | Percakapan dan asisten kamera |
-| Pengujian | Vitest, Playwright, Pytest, Flutter test | Memastikan fitur benar-benar bekerja |
-| Infrastruktur | Docker | Menjalankan dan merilis sistem |
+| Website | Next.js, React, TypeScript, Tailwind CSS, Framer Motion, React Query | Halaman depan dan semua dashboard |
+| Aplikasi ponsel | React Native, Expo | Alarm tanpa internet, suara, SOS |
+| Backend | Python, FastAPI, SQLAlchemy, Alembic, WebSocket | Aturan bisnis dan pesan real-time |
+| Database | PostgreSQL | Penyimpanan, dengan isi sensitif terenkripsi |
+| Baca tulisan | RapidOCR (PP-OCR), ONNX Runtime | Membaca label di server sendiri |
+| Kenali benda | TensorFlow.js, COCO-SSD | Berjalan di browser, foto tidak dikirim |
+| Percakapan | Claude atau API berformat OpenAI | Opsional, butuh API key |
+| Pengujian | Pytest, Vitest, Playwright, axe | Fungsi, izin, dan aksesibilitas |
+| Infrastruktur | Docker, Caddy, GitHub Actions | Rilis dan uji otomatis |
 
 ## Algoritma dan metode
 
@@ -67,25 +82,31 @@ Semua teknologi berikut **direncanakan** dan akan dipastikan di Tahap 2.
 | Tool calling | AI mengambil jadwal dari sistem, bukan menebak |
 | Idempotency | SOS yang tertekan berkali-kali tetap satu kejadian |
 | Retry dan eskalasi | Jika satu jalur gagal, jalur atau kontak lain dicoba |
+| CNN (SSDLite MobileNet v2) | Mengenali 80 jenis benda dari foto |
 | Ambang keyakinan | AI berkata "tidak yakin" bila hasilnya meragukan |
+| Argon2id dan Fernet | Melindungi kata sandi dan data pribadi |
 | Role-Based Access Control | Setiap orang hanya membuka data yang menjadi haknya |
 
 ## Dokumen
 
 | Dokumen | Isi |
 |---|---|
-| [PRD](docs/PRD.md) | Masalah, persona, alur, kebutuhan, kriteria uji, bisnis, dan roadmap |
-| [PRD versi HTML](docs/PRD.html) | Isi yang sama dengan huruf yang bisa diperbesar. Unduh lalu buka di browser |
+| [Status dan hasil uji](docs/STATUS.md) | Yang sudah jalan, yang butuh API key, dan yang belum diuji |
+| [Panduan](docs/PANDUAN.md) | Pemasangan, API key, aplikasi ponsel, dan deployment |
+| [Arsitektur](docs/ARSITEKTUR.md) | Cara kerja sistem, agent, dan keamanan |
+| [PRD](docs/PRD.md) | Masalah, persona, kebutuhan, kriteria uji, dan roadmap |
+| [API](docs/openapi.json) | Spesifikasi 92 endpoint |
 
 ## Perjalanan proyek
 
-- [x] Tahap 1: Draf PRD
-- [ ] Tahap 2: Arsitektur, database, API, dan spesifikasi AI
-- [ ] Tahap 3: Desain UI/UX
-- [ ] Tahap 4: Website dan aplikasi mobile
-- [ ] Tahap 5: Backend
-- [ ] Tahap 6: AI Agent
-- [ ] Tahap 7: Pengujian dan rilis
+- [x] PRD dan arsitektur
+- [x] Website, backend, dan database
+- [x] Asisten, OCR, dan pengenal benda
+- [x] SOS dengan bukti pengiriman
+- [ ] Uji di ponsel nyata dan bersama pengguna
+- [ ] Percakapan LLM, SMS, dan push dengan akun nyata
+- [ ] Uji penetrasi dan tinjauan hukum
+- [ ] Organisasi dan pembayaran
 
 > NEXA ACCESS bukan pengganti dokter, pendamping, layanan darurat, tongkat, atau anjing pemandu.
 
