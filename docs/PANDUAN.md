@@ -2,7 +2,7 @@
 
 ## Menjalankan di Windows
 
-1. Pasang [Node.js 20+](https://nodejs.org) dan [Python 3.11+](https://python.org). Centang **Add to PATH**.
+1. Pasang [Node.js 20+](https://nodejs.org). Python 3.12 diambil otomatis bila belum ada.
 2. Klik dua kali `jalankan.bat`. Pertama kali bisa 5 sampai 15 menit.
 3. Browser membuka <http://localhost:3100>. Biarkan jendela hitamnya terbuka.
 

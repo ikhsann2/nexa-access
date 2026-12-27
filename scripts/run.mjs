@@ -6,7 +6,7 @@
  */
 import { spawn, spawnSync } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,48 +19,60 @@ mkdirSync(data, { recursive: true });
 const log = (t) => appendFileSync(join(data, "log.txt"), `${new Date().toISOString()} ${t}\n`);
 const say = (t) => { log(t); console.log(`\n>> ${t}`); };
 const stop = (t) => { log(`GAGAL: ${t}`); console.error(`\nGAGAL: ${t}`); process.exit(1); };
+process.on("unhandledRejection", (e) => stop(e?.stack ?? String(e)));
 process.on("uncaughtException", (e) => stop(e?.stack ?? String(e)));
 const run = (cmd, args, cwd, env = {}) => { const r = spawnSync(cmd, args, { cwd, stdio: "inherit", shell: win && cmd === "npm", env: { ...process.env, ...env } }); if (r.status !== 0) stop(`${cmd} ${args.join(" ")} (kode ${r.status}${r.error ? `, ${r.error.message}` : ""})`); };
 const hash = (...files) => { const h = createHash("sha1"); files.forEach((f) => existsSync(f) && h.update(readFileSync(f))); return h.digest("hex"); };
 /** Langkah pemasangan hanya diulang bila berkas penentunya berubah. */
-const once = (name, key, fn) => { const f = join(data, `${name}.stamp`); if (existsSync(f) && readFileSync(f, "utf8") === key) return; fn(); writeFileSync(f, key); };
+const once = async (name, key, fn) => { const f = join(data, `${name}.stamp`); if (existsSync(f) && readFileSync(f, "utf8") === key) return; await fn(); writeFileSync(f, key); };
 
 if (+process.versions.node.split(".")[0] < 20) stop("Node.js 20 atau lebih baru dibutuhkan. Unduh di https://nodejs.org");
+/** Mengunduh uv, pemasang Python dari Astral, lewat PyPI. Isinya dicocokkan dengan sidik SHA-256 dari PyPI. */
+async function fetchUv() {
+  const cpu = process.arch === "arm64", want = win ? (cpu ? "win_arm64" : "win_amd64") : process.platform === "darwin" ? (cpu ? "macosx_11_0_arm64" : "macosx_10_12_x86_64") : cpu ? "manylinux_2_17_aarch64" : "manylinux_2_17_x86_64";
+  const info = await (await fetch("https://pypi.org/pypi/uv/json")).json(), f = info.urls.find((u) => u.filename.includes(want));
+  if (!f) stop(`Tidak ada pemasang Python untuk ${want}. Pasang Python 3.12 dari https://python.org.`);
+  const bytes = Buffer.from(await (await fetch(f.url)).arrayBuffer());
+  if (createHash("sha256").update(bytes).digest("hex") !== f.digests.sha256) stop("Unduhan rusak. Coba lagi.");
+  const dir = join(data, "uv"), zip = join(dir, "uv.zip");
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(zip, bytes);
+  run(win || process.platform === "darwin" ? "tar" : "unzip", win || process.platform === "darwin" ? ["-xf", "uv.zip"] : ["-qo", "uv.zip"], dir);
+  const exe = join(dir, `uv-${info.info.version}.data`, "scripts", win ? "uv.exe" : "uv");
+  if (!win) chmodSync(exe, 0o755);
+  return exe;
+}
 /** Python 3.11 sampai 3.13 dipilih karena semua paketnya tersedia dalam bentuk siap pasang. */
-function makeVenv(venv) {
+async function makeVenv(venv) {
   const list = win ? [["py", ["-3.12"]], ["py", ["-3.13"]], ["py", ["-3.11"]], ["python", []], ["python3", []], ["py", ["-3"]]] : [["python3.12", []], ["python3.13", []], ["python3.11", []], ["python3", []], ["python", []]];
-  let any = null;
   for (const [c, a] of list) {
     const r = spawnSync(c, [...a, "-c", "import sys;print('%d.%d'%sys.version_info[:2])"], { encoding: "utf8" }), v = r.status === 0 ? r.stdout.trim() : null;
     log(`cek ${c} ${a.join(" ")}: ${v ?? "tidak ada"}`);
     if (!v) continue;
-    any ??= [c, a];
     if (!process.env.FORCE_UV && ["3.11", "3.12", "3.13"].includes(v)) return run(c, [...a, "-m", "venv", venv], back);
   }
-  if (!any) stop("Python belum terpasang. Unduh Python 3.12 di https://python.org dan centang Add to PATH.");
-  say("Python di komputer ini tidak cocok, mengambil Python 3.12 khusus untuk aplikasi ini");
-  const tool = join(data, "uv");
-  run(any[0], [...any[1], "-m", "pip", "install", "-q", "--disable-pip-version-check", "--upgrade", "--target", tool, "uv"], back);
-  run(join(tool, "bin", win ? "uv.exe" : "uv"), ["venv", "--seed", "--clear", "--python", "3.12", venv], back, { UV_PYTHON_INSTALL_DIR: join(data, "python"), UV_PYTHON_PREFERENCE: "only-managed" });
+  say("Mengambil Python 3.12 khusus untuk aplikasi ini. Python lain di komputer tidak diubah");
+  const uv = await fetchUv();
+  run(uv, ["venv", "--seed", "--clear", "--python", "3.12", venv], back, { UV_PYTHON_INSTALL_DIR: join(data, "python"), UV_CACHE_DIR: join(data, "uv-cache"), UV_PYTHON_PREFERENCE: "only-managed" });
 }
 function sources(dir, out = []) { for (const n of readdirSync(dir)) { const p = join(dir, n); if (statSync(p).isDirectory()) sources(p, out); else out.push(p); } return out; }
 
-function setup() {
-  once("npm-root", hash(join(root, "package.json")), () => { say("Memasang PostgreSQL lokal"); run("npm", ["install", "--no-audit", "--no-fund"], root); });
-  once("python", hash(join(back, "requirements.txt")), () => {
+async function setup() {
+  await once("npm-root", hash(join(root, "package.json")), () => { say("Memasang PostgreSQL lokal"); run("npm", ["install", "--no-audit", "--no-fund"], root); });
+  await once("python", hash(join(back, "requirements.txt")), async () => {
     say("Memasang backend. Pertama kali bisa beberapa menit");
-    if (!existsSync(py)) makeVenv(join(back, ".venv"));
+    if (!existsSync(py)) await makeVenv(join(back, ".venv"));
     run(py, ["-m", "pip", "install", "-q", "--disable-pip-version-check", "-r", "requirements.txt"], back);
   });
   run(py, ["-m", "app.cli", "init-env"], back);
-  once("npm-web", hash(join(web, "package-lock.json")), () => { say("Memasang website"); run("npm", ["ci", "--no-audit", "--no-fund"], web); });
+  await once("npm-web", hash(join(web, "package-lock.json")), () => { say("Memasang website"); run("npm", ["ci", "--no-audit", "--no-fund"], web); });
   const env = { API_URL: `http://127.0.0.1:${PORT.api}`, NEXT_PUBLIC_WS_URL: `ws://localhost:${PORT.api}`, NEXT_TELEMETRY_DISABLED: "1" };
-  once("build", hash(...sources(join(web, "src")), join(web, "next.config.ts"), join(web, "package-lock.json")) + PORT.api, () => { say("Menyiapkan website"); run("npm", ["run", "build"], web, env); });
+  await once("build", hash(...sources(join(web, "src")), join(web, "next.config.ts"), join(web, "package-lock.json")) + PORT.api, () => { say("Menyiapkan website"); run("npm", ["run", "build"], web, env); });
   return env;
 }
 const free = (port) => new Promise((ok) => { const s = createServer().once("error", () => ok(false)).once("listening", () => s.close(() => ok(true))).listen(port, "127.0.0.1"); });
 
-const webEnv = setup();
+const webEnv = await setup();
 if (process.argv[2] === "setup") { say("Pemasangan selesai"); process.exit(0); }
 for (const [n, p] of Object.entries(PORT)) if (!(await free(p))) stop(`Port ${p} (${n}) sedang dipakai. Tutup jendela NEXA ACCESS yang lain, lalu coba lagi.`);
 

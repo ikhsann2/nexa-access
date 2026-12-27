@@ -22,12 +22,12 @@ Itulah yang ingin dibangun NEXA ACCESS: asisten harian untuk **lansia dan penyan
 
 ## Coba sendiri
 
-Pasang [Node.js 20+](https://nodejs.org) dan [Python 3.11+](https://python.org), lalu:
+Pasang [Node.js 20+](https://nodejs.org), lalu:
 
 - **Windows:** klik dua kali `jalankan.bat`
 - **macOS atau Linux:** `node scripts/run.mjs`
 
-Browser akan membuka <http://localhost:3100>. Database ikut terpasang, jadi tidak perlu Docker. [Panduan lengkap](docs/PANDUAN.md)
+Browser akan membuka <http://localhost:3100>. Python dan database ikut terpasang, jadi tidak perlu Docker. [Panduan lengkap](docs/PANDUAN.md)
 
 ## Siapa yang dibantu
 
