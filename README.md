@@ -3,7 +3,7 @@
 **Technology That Makes Everyday Life Easier, Safer, and More Independent.**
 
 ![Status](https://img.shields.io/badge/status-uji%20coba-2563EB)
-![Uji](https://img.shields.io/badge/uji%20backend-68%20lulus-16865B)
+![Uji](https://img.shields.io/badge/uji%20backend-79%20lulus-16865B)
 ![Bahasa](https://img.shields.io/badge/dokumen-Bahasa%20Indonesia-101828)
 
 Bayangkan seorang ibu berusia 71 tahun yang tinggal sendiri. Ponselnya mengingatkan jadwal dengan suara. Saat butuh bantuan, ia menekan satu tombol besar. Anaknya di kota lain langsung menerima kabar, dan sang ibu tahu apakah pesannya benar-benar sampai.
@@ -53,6 +53,7 @@ flowchart LR
 
 ## Yang membuatnya berbeda
 
+- **Kamera yang bisa diajak bicara.** Benda disebutkan langsung saat kamera bergerak, lalu pengguna bisa bertanya tentang yang terlihat.
 - **Tidak berpura-pura.** Status "terkirim" hanya muncul bila ada buktinya.
 - **SOS tidak bergantung pada AI.** Tombol darurat tetap bekerja saat AI mati, dan telepon biasa tersedia tanpa internet.
 - **Pengguna memegang kendali.** Keluarga hanya melihat data yang diizinkan.
@@ -68,10 +69,11 @@ flowchart LR
 | Backend | Python, FastAPI, SQLAlchemy, Alembic, WebSocket | Aturan bisnis dan pesan real-time |
 | Database | PostgreSQL | Penyimpanan, dengan isi sensitif terenkripsi |
 | Baca tulisan | RapidOCR (PP-OCR), ONNX Runtime | Membaca label di server sendiri |
-| Kenali benda | TensorFlow.js, COCO-SSD | Berjalan di browser, foto tidak dikirim |
-| Percakapan | Claude atau API berformat OpenAI | Opsional, butuh API key |
+| Deteksi langsung | TensorFlow.js, COCO-SSD | Berjalan di ponsel atau browser, gambar tidak dikirim |
+| Percakapan dan tanya jawab kamera | Google Gemini, Claude, atau API berformat OpenAI | Butuh API key dan izin pengguna |
+| Suara | Web Speech API | Bicara dan mendengar jawaban, termasuk obrolan bersambung |
 | Pengujian | Pytest, Vitest, Playwright, axe | Fungsi, izin, dan aksesibilitas |
-| Infrastruktur | Docker, Caddy, GitHub Actions | Rilis dan uji otomatis |
+| Infrastruktur | Vercel, Neon, Docker, GitHub Actions | Versi online, server sendiri, dan uji otomatis |
 
 ## Algoritma dan metode
 
@@ -82,7 +84,9 @@ flowchart LR
 | Tool calling | AI mengambil jadwal dari sistem, bukan menebak |
 | Idempotency | SOS yang tertekan berkali-kali tetap satu kejadian |
 | Retry dan eskalasi | Jika satu jalur gagal, jalur atau kontak lain dicoba |
-| CNN (SSDLite MobileNet v2) | Mengenali 80 jenis benda dari foto |
+| CNN (SSDLite MobileNet v2) | Mengenali 80 jenis benda dari kamera |
+| Penyaring antar-gambar | Benda baru disebut setelah terlihat di 3 dari 4 gambar terakhir, dan tidak diulang terus |
+| Model multimodal | Menjawab pertanyaan bebas tentang gambar |
 | Ambang keyakinan | AI berkata "tidak yakin" bila hasilnya meragukan |
 | Argon2id dan Fernet | Melindungi kata sandi dan data pribadi |
 | Role-Based Access Control | Setiap orang hanya membuka data yang menjadi haknya |
@@ -95,7 +99,7 @@ flowchart LR
 | [Panduan](docs/PANDUAN.md) | Pemasangan, API key, aplikasi ponsel, dan deployment |
 | [Arsitektur](docs/ARSITEKTUR.md) | Cara kerja sistem, agent, dan keamanan |
 | [PRD](docs/PRD.md) | Masalah, persona, kebutuhan, kriteria uji, dan roadmap |
-| [API](docs/openapi.json) | Spesifikasi 92 endpoint |
+| [API](docs/openapi.json) | Spesifikasi endpoint |
 
 ## Perjalanan proyek
 
@@ -103,6 +107,8 @@ flowchart LR
 - [x] Website, backend, dan database
 - [x] Asisten, OCR, dan pengenal benda
 - [x] SOS dengan bukti pengiriman
+- [x] Kamera langsung dan obrolan bersambung
+- [x] Siap dipasang gratis di Vercel dan Neon
 - [ ] Uji di ponsel nyata dan bersama pengguna
 - [ ] Percakapan LLM, SMS, dan push dengan akun nyata
 - [ ] Uji penetrasi dan tinjauan hukum

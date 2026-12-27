@@ -1,6 +1,6 @@
 # Status fitur dan hasil uji
 
-Diperbarui 27 Desember 2026. **Aplikasi ini belum siap produksi.** Lihat [yang belum dilakukan](#belum-dilakukan).
+Diperbarui 28 Desember 2026. **Aplikasi ini belum siap produksi.** Lihat [yang belum dilakukan](#belum-dilakukan).
 
 ## Status fitur
 
@@ -12,7 +12,9 @@ Diperbarui 27 Desember 2026. **Aplikasi ini belum siap produksi.** Lihat [yang b
 | Asisten: percakapan bebas | **Butuh API key LLM** | **Butuh API key LLM** | Adapter diuji dengan respons tiruan, belum dengan API nyata |
 | Bicara dan jawaban suara | Jalan di Chrome dan Edge | Butuh development build | Memakai layanan suara browser atau ponsel |
 | Baca tulisan (OCR) | Jalan | Jalan | Diproses di server sendiri |
-| Kenali benda | Jalan | Belum ada | Diproses di browser pengguna |
+| Deteksi benda langsung dari kamera | Jalan | Lewat browser ponsel | Diproses di perangkat. Diuji dengan kamera tiruan, belum di ponsel nyata |
+| Tanya tentang yang terlihat | **Butuh API key LLM** | Lewat browser ponsel | Tanpa kunci, hanya menyebutkan benda yang dikenali |
+| Obrolan bersambung (mendengar lagi setelah menjawab) | Jalan di Chrome dan Edge | Belum ada | |
 | Jelaskan suasana | **Butuh API key LLM** | **Butuh API key LLM** | |
 | Pengingat, konfirmasi, riwayat, usulan keluarga | Jalan | Jalan | Web hanya memberi tahu selama halamannya terbuka |
 | Alarm tanpa internet | Tidak berlaku | Kode siap | **Belum diuji di ponsel nyata** |
@@ -30,9 +32,9 @@ Diperbarui 27 Desember 2026. **Aplikasi ini belum siap produksi.** Lihat [yang b
 
 | Uji | Hasil |
 |---|---|
-| Backend: API, izin, keamanan, database PostgreSQL 16, AI | 68 lulus |
-| Unit dan komponen web | 13 lulus |
-| Alur di browser, dua pengguna sekaligus, termasuk axe WCAG 2.2 AA | 5 lulus |
+| Backend: API, izin, keamanan, database PostgreSQL 16, AI | 79 lulus |
+| Unit dan komponen web | 14 lulus |
+| Alur di browser, dua pengguna sekaligus, termasuk axe WCAG 2.2 AA | 6 lulus |
 | Jadwal alarm mobile | 6 lulus |
 | Alur mobile lewat pratinjau web, termasuk SOS dan offline | Lulus |
 | Bundel Android | Berhasil dibuat, belum dipasang di ponsel |

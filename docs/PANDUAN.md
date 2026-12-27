@@ -26,6 +26,7 @@ Ubah `backend/.env`, lalu jalankan ulang. Jangan pernah mengunggah file ini.
 | Layanan | Isian |
 |---|---|
 | Claude | `LLM_PROVIDER=anthropic`, `LLM_MODEL=claude-haiku-5-5`, `LLM_API_KEY=...` |
+| Google Gemini (ada paket gratis) | `LLM_PROVIDER=openai`, `LLM_MODEL=gemini-3.1-flash-lite`, `LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai`, `LLM_API_KEY=...` |
 | API berformat OpenAI | `LLM_PROVIDER=openai`, `LLM_MODEL=...`, `LLM_API_KEY=...` |
 | Ollama di komputer sendiri | `LLM_PROVIDER=openai`, `LLM_MODEL=...`, `LLM_BASE_URL=http://localhost:11434/v1` |
 | SMS | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM` |
@@ -48,7 +49,23 @@ Butuh Android Studio dan ponsel dengan USB debugging. Pengenal suara tidak terse
 
 Pratinjau di browser: `npm run web`, dengan `WEB_URL=http://localhost:8081` di `backend/.env`.
 
-## Deployment
+## Pasang online gratis (Vercel dan Neon)
+
+1. Di [vercel.com/new](https://vercel.com/new), impor repo ini. Pengaturannya sudah ada di `vercel.json`.
+2. Isi `GEMINI_API_KEY` dari [Google AI Studio](https://aistudio.google.com/apikey). Tanpa ini aplikasi tetap jalan dalam mode perintah.
+3. Di menu **Storage**, buat database **Neon** wilayah Singapura, hubungkan ke proyek, lalu **Redeploy**.
+
+Skema database diperbarui otomatis setiap kali dipasang.
+
+Yang perlu diketahui:
+
+- Paket Hobby Vercel hanya untuk pemakaian **nonkomersial**. Bila mulai menjual paket, pindah ke paket berbayar atau server sendiri.
+- Pada paket gratis Gemini, Google dapat memakai isi percakapan untuk mengembangkan produknya. Jangan pakai untuk data pasien.
+- Tidak ada proses latar. Pengingat dan pantauan diperiksa saat ada halaman yang terbuka, dan tiap 30 menit oleh GitHub Actions. SOS dijaga sampai sekitar 5 menit setelah dikirim, walau ponsel pengirimnya mati.
+- Tanpa SMTP, pengguna yang lupa kata sandi tidak bisa mengatur ulang sendiri.
+- Kunci server diturunkan dari kata sandi database. **Jangan mengganti kata sandi database**, karena isi yang terenkripsi tidak akan bisa dibaca lagi. Bila ingin kunci sendiri, isi `SECRET_KEY` dan `DATA_KEY` sebelum ada pengguna.
+
+## Server sendiri
 
 Server Linux dengan Docker dan domain yang sudah mengarah ke server:
 
