@@ -36,7 +36,7 @@ Diperbarui 27 Desember 2026. **Aplikasi ini belum siap produksi.** Lihat [yang b
 | Jadwal alarm mobile | 6 lulus |
 | Alur mobile lewat pratinjau web, termasuk SOS dan offline | Lulus |
 | Bundel Android | Berhasil dibuat, belum dipasang di ponsel |
-| Peluncur dari salinan bersih | Berhasil di Linux |
+| Peluncur dari salinan bersih | Berhasil di Linux, dan di satu komputer Windows tanpa Python |
 | npm audit web | 0 temuan |
 | pip-audit | 1 temuan: Pillow CVE-2026-137940 pada ImageMath, yang tidak dipakai aplikasi ini. Belum ada versi perbaikan |
 | npm audit mobile | 3 temuan sedang pada minimatch, dependensi Expo |
@@ -65,4 +65,3 @@ Belum diukur: kualitas LLM, pengenalan suara lansia, pengenal benda pada kumpula
 - Uji bersama lansia dan penyandang disabilitas.
 - Uji penetrasi, uji beban, dan tinjauan hukum atas kebijakan privasi.
 - Menjalankan Docker. Konfigurasinya ditulis, tetapi belum dibangun karena Docker tidak tersedia di lingkungan pengembangan.
-- Peluncur di Windows ditulis bersama versi Linux, dan baru diuji di Linux.
