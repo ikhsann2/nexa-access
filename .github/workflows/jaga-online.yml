@@ -1,0 +1,11 @@
+# Memeriksa pengingat, SOS, dan pantauan di versi online saat tidak ada halaman yang terbuka.
+name: Jaga versi online
+on: { schedule: [{ cron: "7,37 * * * *" }], workflow_dispatch: {} }
+permissions: {}
+jobs:
+  periksa:
+    if: github.repository == 'ikhsann2/nexa-access'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -fsS --retry 2 --max-time 60 -X POST https://nexa-access.vercel.app/api/v1/jobs/run

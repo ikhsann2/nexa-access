@@ -9,11 +9,11 @@ Diperbarui 28 Desember 2026. **Aplikasi ini belum siap produksi.** Lihat [yang b
 | Daftar, masuk, lupa kata sandi, verifikasi email, MFA | Jalan | Masuk dengan kode, email, dan MFA | Tanpa SMTP, tautan ditampilkan di layar pada mode pengembangan |
 | Masuk tanpa kata sandi (kode 6 angka) | Jalan | Jalan | |
 | Asisten: mode perintah | Jalan | Jalan | Tanpa AI. Mengenali kalimat tertentu dan diberi label jelas |
-| Asisten: percakapan bebas | **Butuh API key LLM** | **Butuh API key LLM** | Adapter diuji dengan respons tiruan, belum dengan API nyata |
+| Asisten: percakapan bebas | Jalan di versi online | **Butuh API key LLM** | Memakai Gemini 3.1 Flash-Lite. Permintaan nyata berhasil, tetapi mutu jawabannya belum diukur |
 | Bicara dan jawaban suara | Jalan di Chrome dan Edge | Butuh development build | Memakai layanan suara browser atau ponsel |
 | Baca tulisan (OCR) | Jalan | Jalan | Diproses di server sendiri |
 | Deteksi benda langsung dari kamera | Jalan | Lewat browser ponsel | Diproses di perangkat. Diuji dengan kamera tiruan, belum di ponsel nyata |
-| Tanya tentang yang terlihat | **Butuh API key LLM** | Lewat browser ponsel | Tanpa kunci, hanya menyebutkan benda yang dikenali |
+| Tanya tentang yang terlihat | Aktif di versi online | Lewat browser ponsel | Tanpa kunci, hanya menyebutkan benda yang dikenali |
 | Obrolan bersambung (mendengar lagi setelah menjawab) | Jalan di Chrome dan Edge | Belum ada | |
 | Jelaskan suasana | **Butuh API key LLM** | **Butuh API key LLM** | |
 | Pengingat, konfirmasi, riwayat, usulan keluarga | Jalan | Jalan | Web hanya memberi tahu selama halamannya terbuka |

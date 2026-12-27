@@ -20,7 +20,11 @@ Itulah yang ingin dibangun NEXA ACCESS: asisten harian untuk **lansia dan penyan
 |---|---|
 | ![Dashboard keluarga](docs/images/keluarga.jpg) | ![SOS masuk](docs/images/sos-keluarga.jpg) |
 
-## Coba sendiri
+## Coba langsung
+
+**[nexa-access.vercel.app](https://nexa-access.vercel.app)** bisa dibuka di ponsel dan komputer mana pun. Pakai Chrome agar suara dan kamera bekerja. Pembukaan pertama setelah lama sepi bisa perlu beberapa detik.
+
+## Jalankan di komputer sendiri
 
 Pasang [Node.js 20+](https://nodejs.org), lalu:
 
