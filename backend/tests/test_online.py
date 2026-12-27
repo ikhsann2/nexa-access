@@ -107,13 +107,13 @@ def test_gemini_wire_format(monkeypatch):
 
 
 def test_settings_from_vercel(monkeypatch):
-    for k in ("DATA_KEY", "ENVIRONMENT", "RUN_WORKER", "LLM_PROVIDER", "LLM_API_KEY"):
+    for k in ("DATA_KEY", "SECRET_KEY", "ENVIRONMENT", "RUN_WORKER", "LLM_PROVIDER", "LLM_API_KEY"):
         monkeypatch.delenv(k, raising=False)
-    for k, v in {"VERCEL": "1", "VERCEL_ENV": "production", "VERCEL_PROJECT_PRODUCTION_URL": "nexa.vercel.app", "DATABASE_URL": "postgres://a:b@h/db?sslmode=require", "GEMINI_API_KEY": "k"}.items():
+    for k, v in {"VERCEL": "1", "VERCEL_ENV": "production", "VERCEL_PROJECT_PRODUCTION_URL": "nexa.vercel.app", "DATABASE_URL": "postgres://a:npg_acak123456@h/db?sslmode=require", "GEMINI_API_KEY": "k"}.items():
         monkeypatch.setenv(k, v)
     s = Settings(_env_file=None)
     assert s.serverless and not s.run_worker and s.environment == "production" and s.web_url == "https://nexa.vercel.app"
-    assert s.database_url == "postgresql+psycopg://a:b@h/db?sslmode=require" and s.llm_ready and s.data_key == Settings(_env_file=None).data_key
+    assert s.database_url == "postgresql+psycopg://a:npg_acak123456@h/db?sslmode=require" and s.llm_ready and s.data_key == Settings(_env_file=None).data_key and len(s.secret_key) == 64 and "npg_" not in s.secret_key
 
 
 def test_watch_finishes_sos_when_the_phone_dies(make, monkeypatch):

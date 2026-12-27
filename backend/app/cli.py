@@ -25,8 +25,6 @@ def migrate():
         os.environ["DATABASE_URL"] = direct
     if not os.environ.get("DATABASE_URL"):
         sys.exit("DATABASE_URL belum ada. Hubungkan database Neon ke proyek ini di menu Storage, lalu Redeploy.")
-    if len(os.environ.get("SECRET_KEY", "")) < 32:
-        sys.exit("SECRET_KEY belum diisi atau kurang dari 32 karakter. Isi di Settings, Environment Variables.")
     from alembic.config import Config
 
     from alembic import command

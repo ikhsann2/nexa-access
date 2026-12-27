@@ -1,9 +1,11 @@
 import base64
 import hashlib
+import hmac
 import os
 import re
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -65,6 +67,10 @@ class Settings(BaseSettings):
             values.setdefault(key, f"https://{host}")
         if env.get("GEMINI_API_KEY") and values.get("llm_provider", "none") == "none":
             values |= {"llm_provider": "openai", "llm_api_key": env["GEMINI_API_KEY"], "llm_model": env.get("GEMINI_MODEL") or "gemini-3.1-flash-lite", "llm_base_url": "https://generativelanguage.googleapis.com/v1beta/openai"}
+        # Tanpa SECRET_KEY, kunci diturunkan dari kata sandi database yang acak. Data tetap tidak terbaca dari salinan database saja.
+        # Sebelum mengganti kata sandi database, isi SECRET_KEY dan DATA_KEY dulu. Lihat docs/PANDUAN.md.
+        if not values.get("secret_key") and len(password := urlsplit(values.get("database_url", "")).password or "") >= 12:
+            values["secret_key"] = hmac.new(unquote(password).encode(), b"nexa-secret", hashlib.sha256).hexdigest()
         # DATA_KEY diturunkan dari SECRET_KEY bila tidak diisi. Keduanya tidak boleh diganti setelah ada data.
         if values.get("secret_key") and not values.get("data_key"):
             values["data_key"] = base64.urlsafe_b64encode(hashlib.sha256(b"nexa-data:" + values["secret_key"].encode()).digest()).decode()
