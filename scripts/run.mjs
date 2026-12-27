@@ -6,7 +6,7 @@
  */
 import { spawn, spawnSync } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,21 +15,33 @@ const root = join(dirname(fileURLToPath(import.meta.url)), ".."), win = process.
 const back = join(root, "backend"), web = join(root, "apps", "web"), data = join(root, ".data");
 const py = join(back, ".venv", win ? "Scripts/python.exe" : "bin/python");
 const PORT = { web: +(process.env.WEB_PORT ?? 3100), api: +(process.env.API_PORT ?? 8100), db: +(process.env.DB_PORT ?? 54329) };
-const say = (t) => console.log(`\n>> ${t}`);
-const stop = (t) => { console.error(`\nGAGAL: ${t}`); process.exit(1); };
-const run = (cmd, args, cwd, env = {}) => { const r = spawnSync(cmd, args, { cwd, stdio: "inherit", shell: win && cmd === "npm", env: { ...process.env, ...env } }); if (r.status !== 0) stop(`${cmd} ${args.join(" ")}`); };
-const hash = (...files) => { const h = createHash("sha1"); files.forEach((f) => existsSync(f) && h.update(readFileSync(f))); return h.digest("hex"); };
 mkdirSync(data, { recursive: true });
+const log = (t) => appendFileSync(join(data, "log.txt"), `${new Date().toISOString()} ${t}\n`);
+const say = (t) => { log(t); console.log(`\n>> ${t}`); };
+const stop = (t) => { log(`GAGAL: ${t}`); console.error(`\nGAGAL: ${t}`); process.exit(1); };
+process.on("uncaughtException", (e) => stop(e?.stack ?? String(e)));
+const run = (cmd, args, cwd, env = {}) => { const r = spawnSync(cmd, args, { cwd, stdio: "inherit", shell: win && cmd === "npm", env: { ...process.env, ...env } }); if (r.status !== 0) stop(`${cmd} ${args.join(" ")} (kode ${r.status}${r.error ? `, ${r.error.message}` : ""})`); };
+const hash = (...files) => { const h = createHash("sha1"); files.forEach((f) => existsSync(f) && h.update(readFileSync(f))); return h.digest("hex"); };
 /** Langkah pemasangan hanya diulang bila berkas penentunya berubah. */
 const once = (name, key, fn) => { const f = join(data, `${name}.stamp`); if (existsSync(f) && readFileSync(f, "utf8") === key) return; fn(); writeFileSync(f, key); };
 
 if (+process.versions.node.split(".")[0] < 20) stop("Node.js 20 atau lebih baru dibutuhkan. Unduh di https://nodejs.org");
-function findPython() {
-  for (const [c, a] of win ? [["py", ["-3"]], ["python", []]] : [["python3", []], ["python", []]]) {
-    const r = spawnSync(c, [...a, "-c", "import sys;print(sys.version_info>=(3,11))"], { encoding: "utf8" });
-    if (r.status === 0 && r.stdout.trim() === "True") return [c, a];
+/** Python 3.11 sampai 3.13 dipilih karena semua paketnya tersedia dalam bentuk siap pasang. */
+function makeVenv(venv) {
+  const list = win ? [["py", ["-3.12"]], ["py", ["-3.13"]], ["py", ["-3.11"]], ["python", []], ["python3", []], ["py", ["-3"]]] : [["python3.12", []], ["python3.13", []], ["python3.11", []], ["python3", []], ["python", []]];
+  let any = null;
+  for (const [c, a] of list) {
+    const r = spawnSync(c, [...a, "-c", "import sys;print('%d.%d'%sys.version_info[:2])"], { encoding: "utf8" }), v = r.status === 0 ? r.stdout.trim() : null;
+    log(`cek ${c} ${a.join(" ")}: ${v ?? "tidak ada"}`);
+    if (!v) continue;
+    any ??= [c, a];
+    if (!process.env.FORCE_UV && ["3.11", "3.12", "3.13"].includes(v)) return run(c, [...a, "-m", "venv", venv], back);
   }
-  stop("Python 3.11 atau lebih baru dibutuhkan. Unduh di https://python.org dan centang Add to PATH.");
+  if (!any) stop("Python belum terpasang. Unduh Python 3.12 di https://python.org dan centang Add to PATH.");
+  say("Python di komputer ini tidak cocok, mengambil Python 3.12 khusus untuk aplikasi ini");
+  const tool = join(data, "uv");
+  run(any[0], [...any[1], "-m", "pip", "install", "-q", "--disable-pip-version-check", "--upgrade", "--target", tool, "uv"], back);
+  run(join(tool, "bin", win ? "uv.exe" : "uv"), ["venv", "--seed", "--clear", "--python", "3.12", venv], back, { UV_PYTHON_INSTALL_DIR: join(data, "python"), UV_PYTHON_PREFERENCE: "only-managed" });
 }
 function sources(dir, out = []) { for (const n of readdirSync(dir)) { const p = join(dir, n); if (statSync(p).isDirectory()) sources(p, out); else out.push(p); } return out; }
 
@@ -37,7 +49,7 @@ function setup() {
   once("npm-root", hash(join(root, "package.json")), () => { say("Memasang PostgreSQL lokal"); run("npm", ["install", "--no-audit", "--no-fund"], root); });
   once("python", hash(join(back, "requirements.txt")), () => {
     say("Memasang backend. Pertama kali bisa beberapa menit");
-    if (!existsSync(py)) { const [c, a] = findPython(); run(c, [...a, "-m", "venv", join(back, ".venv")], back); }
+    if (!existsSync(py)) makeVenv(join(back, ".venv"));
     run(py, ["-m", "pip", "install", "-q", "--disable-pip-version-check", "-r", "requirements.txt"], back);
   });
   run(py, ["-m", "app.cli", "init-env"], back);
