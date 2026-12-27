@@ -12,7 +12,7 @@ from ..core.security import now
 from ..models import AgentAction, AgentMessage, AgentPermission, AgentSession, User
 from ..services.common import has_consent, record_error, zone
 from . import policy, rules
-from .llm import Call, LLMError, get_llm
+from .llm import Call, LLMError, QuotaError, get_llm
 from .tools import ALWAYS_ON, TOOLS, Ctx, Outcome, audit_action, dump
 
 SYSTEM = """Anda adalah NEXA, asisten harian untuk lansia dan penyandang disabilitas di Indonesia.
@@ -169,7 +169,7 @@ def respond(db: Session, user: User, text: str, session_id: uuid.UUID | None = N
             return finish(answer or "Saya belum mengerti. Bisa diulang dengan kata lain?")
         except LLMError as e:
             record_error("llm", str(e))
-            reason = "Layanan AI sedang tidak dapat dihubungi. Hanya perintah tertentu yang dikenali."
+            reason = ("Kuota AI gratis sedang habis. Coba lagi nanti." if isinstance(e, QuotaError) else "Layanan AI sedang tidak dapat dihubungi.") + " Hanya perintah tertentu yang dikenali."
             if actions:
                 return finish(actions[-1].result)
     call, direct = rules.parse(text, user.profile.timezone)

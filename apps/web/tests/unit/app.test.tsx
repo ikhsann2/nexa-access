@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SosButton } from "@/app/(app)/darurat/page";
 import { Dialog, Input, Switch } from "@/components/ui";
 import { api, getToken, setToken } from "@/lib/api";
-import { interpret, sentence } from "@/lib/detect";
+import { Announcer, interpret, sentence } from "@/lib/detect";
 import { ago, clock, tel } from "@/lib/format";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => "/", useSearchParams: () => new URLSearchParams() }));
@@ -52,6 +52,16 @@ describe("pengenal benda", () => {
   it("menandai penghalang tanpa menyebut jarak", () => {
     const s = sentence(interpret([d("chair", 0.9, [30, 40, 40, 50])], 100, 100));
     expect(s).toContain("mungkin menghalangi"); expect(s).not.toMatch(/meter|langkah|\d/);
+  });
+  it("mode langsung: hanya menyebut yang stabil, tidak mengulang, dan mendahulukan penghalang", () => {
+    const a = new Announcer(), cup = interpret([d("cup", 0.8, [5, 5, 10, 10])], 100, 100), chair = interpret([d("chair", 0.9, [30, 40, 40, 50])], 100, 100);
+    expect([a.next(cup, 100, 0), a.next(cup, 100, 200)]).toEqual([null, null]);
+    expect(a.next(cup, 100, 400)).toBe("Ada cangkir di kiri.");
+    expect(a.next(cup, 100, 9000)).toBeNull(); expect(a.next(cup, 100, 20000)).toBeNull(); // masih terlihat, tidak diulang
+    const both = [...cup, ...chair]; a.next(both, 100, 20200); a.next(both, 100, 20400);
+    expect(a.next(both, 100, 20600)).toBe("Awas, ada kursi di tengah, mungkin menghalangi jalan.");
+    for (let t = 21000; t < 22000; t += 200) a.next([], 100, t);
+    a.next(cup, 100, 50000); a.next(cup, 100, 50200); expect(a.next(cup, 100, 50400)).toBe("Ada cangkir di kiri.");
   });
   it("tidak menyatakan jalan aman saat kosong", () => { expect(sentence([])).toContain("bukan berarti jalannya kosong"); });
 });

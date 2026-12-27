@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const api = process.env.API_URL ?? "http://localhost:8000";
-const ws = process.env.NEXT_PUBLIC_WS_URL ?? "ws://localhost:8000";
+// Di Vercel tidak ada koneksi WebSocket tetap. Data ditarik berkala dari alamat yang sama.
+const ws = process.env.NEXT_PUBLIC_WS_URL ?? (process.env.VERCEL ? "off" : "ws://localhost:8000");
 const dev = process.env.NODE_ENV !== "production";
 
 const csp = [
@@ -10,12 +11,13 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "media-src 'self' blob:",
-  `connect-src 'self' ${ws}${dev ? " ws:" : ""}`,
+  `connect-src 'self' ${ws === "off" ? "" : ws}${dev ? " ws:" : ""}`,
   "frame-ancestors 'none'", "base-uri 'self'", "form-action 'self'", "object-src 'none'",
 ].join("; ");
 
 const config: NextConfig = {
-  output: "standalone",
+  output: process.env.VERCEL ? undefined : "standalone",
+  env: { NEXT_PUBLIC_WS_URL: ws },
   poweredByHeader: false,
   devIndicators: false,
   rewrites: async () => [{ source: "/api/v1/:path*", destination: `${api}/api/v1/:path*` }],

@@ -27,32 +27,32 @@
   "n": 32,
   "accuracy": 1.0,
   "wrong": [],
-  "latency_ms_median": 0.02
+  "latency_ms_median": 0.01
  },
  "ocr_synthetic": {
   "jelas": {
    "n": 10,
    "char_accuracy": 0.994,
    "labels_with_wrong_digits": "0/7",
-   "latency_ms_median": 3306.0
+   "latency_ms_median": 2068.0
   },
   "miring": {
    "n": 10,
    "char_accuracy": 1.0,
    "labels_with_wrong_digits": "0/7",
-   "latency_ms_median": 2722.5
+   "latency_ms_median": 1501.5
   },
   "buram": {
    "n": 10,
    "char_accuracy": 1.0,
    "labels_with_wrong_digits": "0/7",
-   "latency_ms_median": 3364.0
+   "latency_ms_median": 2195.5
   },
   "redup": {
    "n": 10,
    "char_accuracy": 1.0,
    "labels_with_wrong_digits": "0/7",
-   "latency_ms_median": 3202.0
+   "latency_ms_median": 2261.5
   }
  }
 }

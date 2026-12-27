@@ -1,3 +1,7 @@
+import base64
+import hashlib
+import os
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -17,6 +21,8 @@ class Settings(BaseSettings):
     web_url: str = "http://localhost:3000"
     public_api_url: str = "http://localhost:8000"
     run_worker: bool = True
+    # Hosting serverless (Vercel): tanpa proses latar. Pekerjaan dijalankan saat ada permintaan.
+    serverless: bool = False
 
     access_minutes: int = 15
     refresh_days: int = 30
@@ -44,6 +50,30 @@ class Settings(BaseSettings):
     sos_escalation_seconds: int = 60
     sos_max_level: int = 3
     rate_limit: bool = True
+
+    @model_validator(mode="before")
+    @classmethod
+    def from_vercel(cls, values: dict):
+        """Mengisi pengaturan dari variabel yang disediakan Vercel dan Neon, agar pemilik cukup mengisi sedikit."""
+        env = os.environ
+        if not env.get("VERCEL"):
+            return values
+        values = {**values, "serverless": True, "run_worker": False}
+        values.setdefault("environment", "production")
+        host = env.get("VERCEL_PROJECT_PRODUCTION_URL") if env.get("VERCEL_ENV") == "production" else env.get("VERCEL_URL")
+        for key in ("web_url", "public_api_url"):
+            values.setdefault(key, f"https://{host}")
+        if env.get("GEMINI_API_KEY") and values.get("llm_provider", "none") == "none":
+            values |= {"llm_provider": "openai", "llm_api_key": env["GEMINI_API_KEY"], "llm_model": env.get("GEMINI_MODEL") or "gemini-3.1-flash-lite", "llm_base_url": "https://generativelanguage.googleapis.com/v1beta/openai"}
+        # DATA_KEY diturunkan dari SECRET_KEY bila tidak diisi. Keduanya tidak boleh diganti setelah ada data.
+        if values.get("secret_key") and not values.get("data_key"):
+            values["data_key"] = base64.urlsafe_b64encode(hashlib.sha256(b"nexa-data:" + values["secret_key"].encode()).digest()).decode()
+        return values
+
+    @model_validator(mode="after")
+    def driver(self):
+        self.database_url = re.sub(r"^postgres(ql)?://", "postgresql+psycopg://", self.database_url)
+        return self
 
     @property
     def dev(self) -> bool:

@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Prefs } from "./types";
 
-type Recognition = { lang: string; interimResults: boolean; start(): void; stop(): void; abort(): void; onresult: ((e: any) => void) | null; onerror: ((e: { error: string }) => void) | null; onend: (() => void) | null };
+type Recognition = { lang: string; interimResults: boolean; start(): void; stop(): void; abort(): void; onresult: ((e: any) => void) | null; onerror: ((e: { error: string }) => void) | null; onend: (() => void) | null; onspeechstart?: (() => void) | null; onspeechend?: (() => void) | null };
 const getRecognition = (): (new () => Recognition) | null => (typeof window === "undefined" ? null : ((window as any).SpeechRecognition ?? (window as any).webkitSpeechRecognition ?? null));
 
 const ERRORS: Record<string, string> = {
@@ -23,7 +23,8 @@ export function useListen(onText: (t: string) => void) {
   const [supported, setSupported] = useState(true);
   useEffect(() => { setSupported(!!getRecognition()); return () => { rec.current?.abort(); cleanup.current?.(); }; }, []);
 
-  const start = useCallback(async () => {
+  /** `quiet`: dipakai obrolan bersambung, tidak menampilkan galat bila pengguna memang diam. */
+  const start = useCallback(async (quiet = false) => {
     const R = getRecognition();
     if (!R) return setError("Browser ini belum mendukung perintah suara. Pakai Chrome atau Edge, atau ketik.");
     setError(null); setInterim(""); window.speechSynthesis?.cancel();
@@ -31,8 +32,14 @@ export function useListen(onText: (t: string) => void) {
     rec.current = r; r.lang = "id-ID"; r.interimResults = true;
     let final = "";
     r.onresult = (e) => { const all = Array.from(e.results as ArrayLike<any>); final = all.filter((x) => x.isFinal).map((x) => x[0].transcript).join(" "); setInterim(all.map((x) => x[0].transcript).join(" ")); };
-    r.onerror = (e) => { if (e.error !== "aborted") setError(ERRORS[e.error] ?? "Suara belum bisa dikenali. Silakan ketik."); };
+    r.onerror = (e) => { if (e.error !== "aborted" && !(quiet && e.error === "no-speech")) setError(ERRORS[e.error] ?? "Suara belum bisa dikenali. Silakan ketik."); };
     r.onend = () => { setListening(false); cleanup.current?.(); cleanup.current = null; setLevel(0); if (final.trim()) cb.current(final.trim()); };
+    // Di ponsel, mikrofon tidak bisa dipakai pengenal suara dan pengukur gelombang sekaligus.
+    if (/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) {
+      r.onspeechstart = () => setLevel(0.7); r.onspeechend = () => setLevel(0.1);
+      try { r.start(); setLevel(0.1); setListening(true); } catch { setError("Mikrofon belum bisa dipakai. Coba lagi."); }
+      return;
+    }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const ctx = new AudioContext(), node = ctx.createAnalyser(), buf = new Uint8Array(256);
@@ -46,14 +53,20 @@ export function useListen(onText: (t: string) => void) {
   return { listening, interim, error, level, supported, start, stop };
 }
 
-export function speak(text: string, p: Pick<Prefs, "speech_rate" | "speech_volume">) {
+/** Membacakan teks. Selesai saat bacaan tuntas, dihentikan, atau tidak ada suara. */
+export function speak(text: string, p: Pick<Prefs, "speech_rate" | "speech_volume">): Promise<void> {
   const s = typeof window === "undefined" ? null : window.speechSynthesis;
-  if (!s) return;
+  if (!s || !text) return Promise.resolve();
   s.cancel();
   const u = new SpeechSynthesisUtterance(text.replace(/(\d{1,2})\.(\d{2})/g, "$1 $2"));
   u.lang = "id-ID"; u.rate = p.speech_rate; u.volume = p.speech_volume;
   const v = s.getVoices().find((x) => x.lang.replace("_", "-").toLowerCase().startsWith("id"));
   if (v) u.voice = v;
-  s.speak(u);
+  return new Promise((done) => {
+    // Sebagian browser tidak pernah mengabarkan selesai, jadi ada batas waktunya.
+    const t = setTimeout(done, 4000 + (text.length * 110) / p.speech_rate), end = () => { clearTimeout(t); done(); };
+    u.onend = end; u.onerror = end;
+    s.speak(u);
+  });
 }
 export const hush = () => typeof window !== "undefined" && window.speechSynthesis?.cancel();

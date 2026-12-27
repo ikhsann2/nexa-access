@@ -1,5 +1,23 @@
+# Dipakai Vercel dan alat uji. Pemasangan lokal memakai requirements.txt.
+[project]
+name = "nexa-access-api"
+version = "0.2.0"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115", "uvicorn>=0.30", "websockets>=13", "sqlalchemy>=2.0.30", "alembic>=1.13", "psycopg[binary]>=3.2", "pydantic-settings>=2.3", "email-validator>=2.1", "argon2-cffi>=23.1", "pyjwt>=2.9",
+  "cryptography>=43", "pyotp>=2.9", "httpx>=0.27", "python-multipart>=0.0.9", "pillow>=10.4", "tzdata", "rapidocr>=3.0", "onnxruntime>=1.18", "opencv-python-headless>=4.10",
+]
+
+[tool.uv]
+package = false
+# rapidocr meminta opencv-python yang butuh pustaka layar (libGL) dan tidak ada di server Vercel.
+override-dependencies = ["opencv-python; sys_platform == 'never'"]
+
+[tool.vercel.scripts]
+build = "python -m app.cli migrate"
+
 [tool.ruff]
-line-length = 260
+line-length = 300
 target-version = "py311"
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "S"]

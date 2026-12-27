@@ -1,12 +1,13 @@
+import time
 import uuid
 from typing import Literal
 
 from fastapi import APIRouter, File, Form, Query, UploadFile
-from pydantic import Field
+from pydantic import Field, TypeAdapter, ValidationError
 from sqlalchemy import delete, func, select
 
-from ..agents import vision
-from ..agents.llm import LLMError, transcribe
+from ..agents import policy, vision
+from ..agents.llm import LLMError, QuotaError, transcribe
 from ..agents.orchestrator import decide, enabled, respond
 from ..agents.tools import AGENTS
 from ..core.config import get_settings
@@ -106,6 +107,8 @@ async def analyze(me: Me, db: DB, image: UploadFile = File(), mode: Literal["rea
         out = await run_in_threadpool(lambda: vision.analyze(vision.load(data), mode))
     except vision.ImageError as e:
         fail(422, str(e), "bad_image")
+    except QuotaError:
+        fail(429, "Kuota AI gratis sedang habis. Coba lagi nanti.", "quota")
     except LLMError as e:
         record_error("vision", str(e))
         fail(502, "Foto belum bisa dijelaskan. Coba lagi sebentar.", "ai_unavailable")
@@ -114,6 +117,46 @@ async def analyze(me: Me, db: DB, image: UploadFile = File(), mode: Literal["rea
     db.add(AgentAction(user_id=me.id, agent="vision", tool=mode, args="{}", summary="Menganalisis foto dari pengguna", risk="low", basis="Foto dikirim pengguna", status="executed"))
     db.commit()
     return out | {"id": v.id}
+
+
+class Turn(In):
+    q: str = Field(max_length=300)
+    a: str = Field(max_length=1500)
+
+
+@router.post("/vision/ask", tags=["Kamera"])
+async def vision_ask(me: Me, db: DB, image: UploadFile = File(), question: str = Form(min_length=1, max_length=300), history: str = Form("[]", max_length=8000)):
+    """Tanya jawab tentang gambar kamera saat ini. Fotonya tidak disimpan."""
+    from starlette.concurrency import run_in_threadpool
+    limiter.check(("vision", me.id), 20, 60)
+    if policy.EMERGENCY.search(question):
+        return {"answer": policy.EMERGENCY_REPLY, "engine": "pengaman", "client_action": {"type": "navigate", "to": "darurat"}}
+    if policy.MEDICAL.search(question):
+        return {"answer": policy.MEDICAL_REPLY, "engine": "pengaman", "client_action": None}
+    if not enabled(db, "vision"):
+        fail(503, "Asisten kamera sedang dihentikan administrator.", "agent_stopped")
+    if not get_settings().llm_ready:
+        fail(503, "Tanya jawab kamera membutuhkan layanan AI yang belum diaktifkan. Deteksi langsung tetap bisa dipakai.", "not_configured")
+    if not (has_consent(db, me.id, "camera") and has_consent(db, me.id, "ai_processing")):
+        fail(403, "Izinkan kamera dan layanan AI luar dulu.", "consent_required")
+    try:
+        turns = [(t.q, t.a) for t in TypeAdapter(list[Turn]).validate_json(history)[-4:]]
+    except ValidationError:
+        fail(422, "Riwayat percakapan tidak sah.")
+    data, start = await read(image, MAX_IMAGE), time.monotonic()
+    try:
+        answer = await run_in_threadpool(lambda: vision.ask(vision.load(data), question, turns))
+    except vision.ImageError as e:
+        fail(422, str(e), "bad_image")
+    except QuotaError:
+        fail(429, "Kuota AI gratis sedang habis. Coba lagi nanti. Deteksi langsung tetap bisa dipakai.", "quota")
+    except LLMError as e:
+        record_error("vision", str(e))
+        fail(502, "AI belum bisa menjawab. Coba lagi sebentar.", "ai_unavailable")
+    engine = f"llm:{get_settings().llm_model}"[:40]
+    db.add(VisionSession(user_id=me.id, mode="ask", engine=engine, result=f"{question} {answer}", confidence=None, duration_ms=int((time.monotonic() - start) * 1000)))
+    db.commit()
+    return {"answer": answer or "Saya belum bisa melihatnya dengan jelas.", "engine": engine, "client_action": None}
 
 
 @router.post("/vision/objects", status_code=201, tags=["Kamera"])

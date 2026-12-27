@@ -2,7 +2,7 @@
 import re
 
 EMERGENCY = re.compile(
-    r"\btolong\s*([!.]|$|tolong\b|saya\s*([!.]|$)|aku\s*([!.]|$))|\bdarurat\b(?!\s+(saya|keluarga)\b)|\bsos\b(?!.{0,20}\b(terkirim|sampai|status)\b)(?<!status\ssos)|\bsesak\s+(napas|nafas)|nyeri\s+dada|sakit\s+dada"
+    r"\btolong\s*([!.]|$|tolong\b|saya\s*([!.]|$)|aku\s*([!.]|$))|\bdarurat\b(?!\s+(saya|keluarga)\b)|\bsos\b(?!.{0,20}\b(terkirim|sampai|status)\b)(?<!status\ssos)|\bsesak\s+(napas|nafas)|nyeri\s+dada|sakit\s+dada|\bdada\s+(saya\s+|aku\s+|ibu\s+|bapak\s+)?(terasa\s+|rasanya\s+)?(sangat\s+)?(sakit|nyeri|sesak)"
     r"|(saya|aku|ibu|bapak)\s+(baru\s+saja\s+|barusan\s+|habis\s+)?(ter)?jatuh|\bkebakaran\b|tidak\s+bisa\s+(bangun|bernapas|bergerak)|butuh\s+bantuan\s+(segera|sekarang)|pingsan|perdarahan|berdarah"
     r"|tidak\s+bisa\s+(berdiri|digerakkan)|\b(maling|perampok)\b|\bstroke\b|tersedak|keracunan", re.I)
 MEDICAL = re.compile(

@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useConsent } from "@/components/consent";
 import { Button, buttonClass, cx, Dialog, Empty, inputClass, message, Note, Title, useToast } from "@/components/ui";
-import { TalkButton, useClientActions, useSpeak } from "@/components/voice";
+import { HandsFree, type Talk, TalkButton, useClientActions, useSpeak } from "@/components/voice";
 import { api } from "@/lib/api";
 import { stamp, tel } from "@/lib/format";
 import { useGuard } from "@/lib/session";
@@ -22,6 +22,8 @@ function Chat() {
   const said = useSearchParams().get("ucapan");
   const [turns, setTurns] = useState<Turn[]>([]), [text, setText] = useState(""), [session, setSession] = useState<string | null>(null), [history, setHistory] = useState(false);
   const n = useRef(0), end = useRef<HTMLDivElement>(null), used = useRef<string | null>(null);
+  const talk = useRef<Talk>(null), [chain, setChain] = useState(false), chained = useRef(false), spoken = useRef(false);
+  chained.current = chain;
   const status = useQuery({ queryKey: ["ai"], queryFn: () => api<Status>("/assistant/status") });
   const active = status.data?.llm && status.data.llm_enabled && status.data.consent;
 
@@ -31,7 +33,10 @@ function Chat() {
     onSuccess: (r) => {
       setSession(r.session_id);
       setTurns((l) => [...l, { id: ++n.current, who: "assistant", text: r.answer, actions: r.actions, calls: r.client_actions.filter((a) => a.type === "call") }]);
-      say(r.answer); act(r.client_actions);
+      const wait = r.actions.some((a) => a.status === "proposed") || r.client_actions.length > 0;
+      // Mikrofon tidak dinyalakan lagi saat menunggu keputusan pengguna atau saat berpindah halaman.
+      void say(r.answer).then(() => { if (chained.current && spoken.current && !wait) talk.current?.listen(); });
+      act(r.client_actions);
     },
     onError: (e) => setTurns((l) => [...l, { id: ++n.current, who: "assistant", text: message(e) }]),
   });
@@ -74,8 +79,9 @@ function Chat() {
         {send.isPending && <li role="status" className="flex items-center gap-3 text-muted"><span aria-hidden className="flex gap-1">{[0, 1, 2].map((i) => <motion.span key={i} className="size-2.5 rounded-full bg-blue" animate={{ opacity: [0.25, 1, 0.25] }} transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.2 }} />)}</span>NEXA sedang memeriksa…</li>}
       </ol>
       <div className="mt-8 grid gap-4 rounded-2xl border border-line bg-surface p-4">
-        <TalkButton onText={ask} busy={send.isPending} />
-        <form className="flex gap-3" onSubmit={(e) => { e.preventDefault(); if (text.trim() && !send.isPending) ask(text.trim()); }}>
+        <TalkButton ref={talk} onText={(t) => { spoken.current = true; ask(t); }} busy={send.isPending} />
+        <HandsFree on={chain} set={setChain} />
+        <form className="flex gap-3" onSubmit={(e) => { e.preventDefault(); if (text.trim() && !send.isPending) { spoken.current = false; ask(text.trim()); } }}>
           <input aria-label="Ketik pesan" className={inputClass} placeholder="Atau ketik di sini" maxLength={1000} value={text} onChange={(e) => setText(e.target.value)} />
           <Button type="submit" disabled={!text.trim() || send.isPending} aria-label="Kirim"><Send aria-hidden /></Button>
         </form>

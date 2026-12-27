@@ -1,4 +1,4 @@
-"""python -m app.cli init-env | create-admin EMAIL NAMA"""
+"""python -m app.cli init-env | migrate | create-admin EMAIL NAMA"""
 import getpass
 import secrets
 import sys
@@ -16,6 +16,22 @@ def init_env():
     text = text.replace("SECRET_KEY=\n", f"SECRET_KEY={secrets.token_urlsafe(48)}\n").replace("DATA_KEY=\n", f"DATA_KEY={Fernet.generate_key().decode()}\n")
     target.write_text(text, encoding="utf-8")
     print("backend/.env dibuat dengan kunci acak. Jangan dibagikan atau diunggah.")
+
+
+def migrate():
+    """Dijalankan saat build di Vercel. Memakai koneksi langsung, bukan lewat pooler."""
+    import os
+    if direct := os.environ.get("DATABASE_URL_UNPOOLED") or os.environ.get("POSTGRES_URL_NON_POOLING"):
+        os.environ["DATABASE_URL"] = direct
+    if not os.environ.get("DATABASE_URL"):
+        sys.exit("DATABASE_URL belum ada. Hubungkan database Neon ke proyek ini di menu Storage, lalu Redeploy.")
+    if len(os.environ.get("SECRET_KEY", "")) < 32:
+        sys.exit("SECRET_KEY belum diisi atau kurang dari 32 karakter. Isi di Settings, Environment Variables.")
+    from alembic.config import Config
+
+    from alembic import command
+    command.upgrade(Config(str(Path(__file__).resolve().parents[1] / "alembic.ini")), "head")
+    print("Skema database sudah terbaru.")
 
 
 def create_admin(email: str, name: str):
@@ -39,6 +55,8 @@ def create_admin(email: str, name: str):
 if __name__ == "__main__":
     if sys.argv[1:2] == ["init-env"]:
         init_env()
+    elif sys.argv[1:2] == ["migrate"]:
+        migrate()
     elif sys.argv[1:2] == ["create-admin"] and len(sys.argv) > 3:
         create_admin(sys.argv[2], " ".join(sys.argv[3:]))
     else:

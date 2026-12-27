@@ -4,13 +4,14 @@ Status: countdown → sending → delivered | unconfirmed | failed → acknowled
 "delivered" hanya dipakai bila perangkat penerima atau penyedia melaporkan pesan sampai.
 """
 import json
+import time
 from datetime import timedelta
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..core.config import get_settings
-from ..core.db import after_commit
+from ..core.db import SessionLocal, after_commit
 from ..core.security import now
 from ..models import EmergencyContact, EmergencyDelivery, EmergencyEvent, User
 from . import channels
@@ -106,6 +107,20 @@ def mark_delivered(db: Session, d: EmergencyDelivery):
     e = db.get(EmergencyEvent, d.event_id)
     refresh(e)
     changed(db, e)
+
+
+def watch(event_id) -> None:
+    """Hanya di serverless: menjaga satu SOS sampai selesai dieskalasi, walau ponsel pengirimnya mati."""
+    end = time.monotonic() + 280
+    while time.monotonic() < end:
+        with SessionLocal() as db:
+            tick(db)
+            db.commit()
+            e = db.get(EmergencyEvent, event_id)
+            if not e or e.status not in ("countdown", *WAITING) or (e.status in WAITING and e.next_check_at is None):
+                return
+            wait = ((e.send_at if e.status == "countdown" else e.next_check_at) - now()).total_seconds()
+        time.sleep(min(15, max(0.5, wait)))
 
 
 def tick(db: Session):

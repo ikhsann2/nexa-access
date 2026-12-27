@@ -232,6 +232,8 @@ def logout(request: Request, response: Response, me: Me, db: DB):
 
 @router.post("/forgot-password", dependencies=[limit("forgot", 5, 300)])
 def forgot(body: EmailIn, db: DB):
+    if not get_settings().dev and not get_settings().email_ready:  # sama untuk semua email, jadi tidak membocorkan siapa yang terdaftar
+        fail(503, "Server ini belum bisa mengirim email, jadi kata sandi belum bisa diatur ulang. Hubungi pengelola lewat halaman Kontak.", "email_not_configured")
     u = db.scalar(select(User).where(User.email == body.email.lower(), User.deleted_at.is_(None)))
     link = None
     if u:

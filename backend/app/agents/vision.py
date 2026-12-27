@@ -61,6 +61,20 @@ def read_text(img: Image.Image) -> tuple[str, float | None]:
     return "\n".join(t for t, _ in lines), (sum(s for _, s in lines) / len(lines) if lines else None)
 
 
+def ask(img: Image.Image, question: str, history: list[tuple[str, str]]) -> str:
+    """Menjawab pertanyaan tentang yang sedang terlihat di kamera."""
+    llm = get_llm()
+    if not llm:
+        raise LLMError("belum diaktifkan")
+    buf = io.BytesIO()
+    small = img.copy()
+    small.thumbnail((1024, 1024))
+    small.save(buf, "JPEG", quality=80)
+    before = "".join(f"Pengguna: {q}\nNEXA: {a}\n" for q, a in history[-4:])
+    prompt = (f"Percakapan sebelumnya:\n{before}\n" if before else "") + f"Pertanyaan pengguna tentang foto ini: {question}"
+    return llm.see(SYSTEM + "\nJawab hanya pertanyaannya. Jangan memberi saran medis atau dosis, sebutkan saja tulisan yang terlihat.", prompt, buf.getvalue()).strip()
+
+
 def analyze(img: Image.Image, mode: str) -> dict:
     start = time.monotonic()
     hint = quality(img)

@@ -30,6 +30,44 @@ def retention(db):
     db.execute(delete(AuditLog).where(AuditLog.created_at < year))
 
 
+JOBS = {"sos": (emergency.tick, 1), "reminders": (reminders.tick, 10), "safety": (safety.tick, 15), "retention": (retention, 3600)}
+
+
+def run_job(name: str) -> None:
+    try:
+        with SessionLocal() as db:
+            if db.scalar(select(text("pg_try_advisory_xact_lock(hashtext(:n))")).params(n=f"nexa-{name}")):
+                JOBS[name][0](db)
+            db.commit()
+    except Exception as e:
+        record_error(f"worker.{name}", e)
+
+
+class Pump:
+    """Pengganti proses latar di hosting serverless: pekerjaan jatuh tempo dikerjakan saat ada permintaan masuk."""
+
+    def __init__(self):
+        self.next = {"sos": 0.0, "reminders": 0.0, "safety": 0.0, "retention": time.monotonic() + 600}
+        self.lock = threading.Lock()
+
+    def due(self) -> list[str]:
+        t, names = time.monotonic(), []
+        with self.lock:
+            for name, (_, every) in JOBS.items():
+                if t >= self.next[name]:
+                    self.next[name] = t + every
+                    names.append(name)
+        return names
+
+    def run(self, names: list[str] | None = None) -> None:
+        for name in self.due() if names is None else names:
+            run_job(name)
+        worker.last_ok = time.time()
+
+
+pump = Pump()
+
+
 class Worker(threading.Thread):
     """Pekerjaan latar. Kunci baris di PostgreSQL mencegah dua proses mengerjakan hal yang sama."""
 
@@ -39,21 +77,8 @@ class Worker(threading.Thread):
         self.last_ok: float = 0
 
     def run(self):
-        due = {"sos": 0.0, "reminders": 0.0, "safety": 0.0, "retention": time.monotonic() + 60}
-        jobs = {"sos": (emergency.tick, 1), "reminders": (reminders.tick, 10), "safety": (safety.tick, 15), "retention": (retention, 3600)}
         while not self.stopped.wait(0.5):
-            for name, (job, every) in jobs.items():
-                if time.monotonic() < due[name]:
-                    continue
-                due[name] = time.monotonic() + every
-                try:
-                    with SessionLocal() as db:
-                        if db.scalar(select(text("pg_try_advisory_xact_lock(hashtext(:n))")).params(n=f"nexa-{name}")):
-                            job(db)
-                        db.commit()
-                    self.last_ok = time.time()
-                except Exception as e:
-                    record_error(f"worker.{name}", e)
+            pump.run()
 
 
 worker = Worker()

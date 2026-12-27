@@ -121,3 +121,25 @@ test("huruf 200%, kontras tinggi, dan papan ketik", async ({ browser }) => {
   await sri.goto("/beranda"); await expect(sri.locator("h1")).toBeVisible(); await snap(sri, "huruf-besar"); await sri.keyboard.press("Tab");
   expect(await sri.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle)).not.toBe("none");
 });
+
+test("kamera langsung: deteksi terus-menerus dan tanya jawab", async ({ browser }) => {
+  test.skip(!process.env.CAMERA_FEED, "butuh rekaman kamera tiruan"); test.setTimeout(240000);
+  const { sri } = await family(browser), label = process.env.OBJECT_LABEL ?? "cangkir";
+  await sri.addInitScript(() => { const w = window as any; w.said = []; const s = window.speechSynthesis, real = s.speak.bind(s); s.speak = (u) => { w.said.push(u.text); real(u); }; });
+  await sri.goto("/kamera"); await sri.getByRole("button", { name: "Nyalakan kamera" }).click(); await sri.getByRole("button", { name: "Izinkan", exact: true }).click();
+  await expect(sri.getByText("Deteksi langsung aktif")).toBeVisible({ timeout: 90000 });
+  await expect.poll(() => sri.evaluate(() => (window as any).said.join(" ")), { timeout: 60000 }).toContain(label);
+  await snap(sri, "kamera-langsung", true); await axe(sri, "kamera langsung"); await noOverflow(sri, "kamera langsung");
+  await sri.getByLabel("Ketik pertanyaan").fill("Apa yang ada di depan saya?"); await sri.getByRole("button", { name: "Kirim" }).click();
+  await expect(sri.getByLabel("Hasil", { exact: true })).toContainText(label);
+  // Dengan AI aktif, pertanyaan dan gambar dikirim setelah pengguna mengizinkan
+  let body = "";
+  await sri.route("**/api/v1/assistant/status", async (r) => { const x = await r.fetch(); await r.fulfill({ json: { ...(await x.json()), scene_description: true } }); });
+  await sri.route("**/api/v1/vision/ask", async (r) => { body = r.request().postDataBuffer()?.toString("latin1") ?? ""; await r.fulfill({ json: { answer: "Cangkirnya putih.", engine: "llm:uji", client_action: null } }); });
+  await sri.reload(); await sri.getByRole("button", { name: "Nyalakan kamera" }).click();
+  await sri.getByLabel("Ketik pertanyaan").fill("Warnanya apa?"); await sri.getByRole("button", { name: "Kirim" }).click();
+  await expect(sri.getByRole("dialog")).toContainText("Google"); expect(body).toBe(""); await sri.getByRole("button", { name: "Izinkan", exact: true }).click();
+  await expect(sri.getByLabel("Hasil", { exact: true })).toContainText("Cangkirnya putih."); expect(body).toContain("Warnanya apa?"); expect(body).toContain("image/jpeg");
+  await expect(sri.getByLabel("Tampilan kamera")).toBeVisible();
+  await sri.getByRole("button", { name: "Matikan kamera" }).click(); await expect(sri.getByRole("button", { name: "Nyalakan kamera" })).toBeVisible();
+});

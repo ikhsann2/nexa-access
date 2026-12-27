@@ -33,7 +33,7 @@ Ubah `backend/.env`, lalu jalankan ulang. Jangan pernah mengunggah file ini.
 
 Setelah LLM aktif, setiap pengguna tetap harus mengizinkannya di aplikasi. Status semua layanan terlihat di halaman Admin.
 
-Harga paket diubah di `config/pricing.json`.
+Harga paket diubah di `backend/config/pricing.json`.
 
 ## Aplikasi ponsel
 

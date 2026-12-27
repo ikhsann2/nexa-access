@@ -3,6 +3,7 @@ import base64
 import hashlib
 import hmac
 import json
+from pathlib import Path
 
 from fastapi import APIRouter, Request, WebSocket, WebSocketDisconnect
 from pydantic import EmailStr, Field
@@ -13,6 +14,7 @@ from ..core.db import SessionLocal
 from ..models import EmergencyDelivery, EmergencyEvent, SupportMessage
 from ..services.emergency import changed, mark_delivered, refresh
 from ..services.realtime import hub
+from ..services.worker import pump
 from .deps import DB, In, fail, limit, user_from_token
 
 router = APIRouter(tags=["Umum"])
@@ -30,10 +32,17 @@ def health(db: DB):
     return {"status": "ok"}
 
 
+@router.post("/jobs/run", include_in_schema=False, dependencies=[limit("jobs", 6)])
+def jobs():
+    """Dipanggil berkala dari luar saat tidak ada pengguna aktif. Hanya mengerjakan yang memang jatuh tempo."""
+    pump.run(["sos", "reminders", "safety"])
+    return {"status": "ok"}
+
+
 @router.get("/pricing")
 def pricing():
     """Dibaca dari config/pricing.json agar harga dapat diubah tanpa mengubah kode."""
-    return json.loads((ROOT / "config" / "pricing.json").read_text(encoding="utf-8"))
+    return json.loads((ROOT / "backend" / "config" / "pricing.json" if (ROOT / "backend" / "config").exists() else Path("config/pricing.json")).read_text(encoding="utf-8"))
 
 
 @router.post("/support", status_code=201, dependencies=[limit("support", 3, 600)])

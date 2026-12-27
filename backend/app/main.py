@@ -6,13 +6,14 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException
 
 from .api import admin, assistant, auth, emergency, family, public, reminders, users
 from .core.config import get_settings
 from .services.common import record_error
 from .services.realtime import hub
-from .services.worker import worker
+from .services.worker import pump, worker
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 settings = get_settings()
@@ -36,6 +37,10 @@ async def headers(request: Request, call_next):
     if int(request.headers.get("content-length") or 0) > 12 * 1024 * 1024:
         return JSONResponse({"error": {"code": "too_large", "message": "File terlalu besar."}}, 413)
     response = await call_next(request)
+    if settings.serverless and request.url.path.startswith("/api/v1/") and not request.url.path.endswith("/watch"):
+        names = pump.due()
+        if names:
+            await run_in_threadpool(pump.run, names)
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "no-referrer"

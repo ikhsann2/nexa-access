@@ -15,6 +15,7 @@ export const useNotices = () => useQuery({ queryKey: ["notices"], queryFn: () =>
 function useSocket() {
   const qc = useQueryClient();
   useEffect(() => {
+    if (process.env.NEXT_PUBLIC_WS_URL === "off") return;
     let ws: WebSocket | null = null, stop = false, wait = 1000, timer: ReturnType<typeof setTimeout>;
     const open = () => {
       const t = getToken();

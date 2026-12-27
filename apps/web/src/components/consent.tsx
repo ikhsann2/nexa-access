@@ -8,9 +8,9 @@ import { Button, Dialog, message, useToast } from "./ui";
 export const useConsents = () => useQuery({ queryKey: ["consents"], queryFn: () => api<Consents>("/consents") });
 const TEXT: Record<string, [string, string]> = {
   microphone: ["Boleh memakai mikrofon?", "Mikrofon hanya menyala setelah Anda menekan tombol bicara. Ucapan diubah menjadi teks oleh layanan suara browser Anda, misalnya milik Google di Chrome. NEXA tidak menyimpan rekamannya."],
-  camera: ["Boleh memakai kamera?", "Kamera hanya menyala di halaman ini. Kenali benda diproses di perangkat Anda. Baca tulisan dikirim ke server NEXA lalu fotonya langsung dihapus."],
+  camera: ["Boleh memakai kamera?", "Kamera hanya menyala di halaman ini. Deteksi langsung diproses di perangkat Anda dan gambarnya tidak dikirim. Baca tulisan dikirim ke server NEXA lalu fotonya langsung dihapus."],
   location: ["Boleh mengambil lokasi saat SOS?", "Lokasi hanya diambil saat Anda mengaktifkan SOS. Keluarga baru bisa melihatnya bila Anda mengizinkan orangnya di halaman Keluarga."],
-  ai_processing: ["Boleh memakai layanan AI luar?", "Ucapan atau foto yang Anda kirim akan diproses penyedia AI di luar NEXA agar bisa dijawab. Jangan menyebut kata sandi atau nomor kartu."],
+  ai_processing: ["Boleh memakai layanan AI luar?", "Ucapan atau foto yang Anda kirim akan diproses penyedia AI di luar NEXA, misalnya Google Gemini. Pada layanan gratisnya, Google dapat memakai isinya untuk mengembangkan produknya, dan bisa dibaca petugasnya. Jangan menunjukkan dokumen pribadi atau menyebut kata sandi atau nomor kartu."],
 };
 
 /** Meminta izin tepat saat dibutuhkan. `need` mengembalikan true bila sudah diizinkan. */

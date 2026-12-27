@@ -20,11 +20,11 @@ const list = (a: string[]) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).joi
 const count = (items: Found[]) => { const m = new Map<string, number>(); items.forEach((f) => m.set(f.label, (m.get(f.label) ?? 0) + 1)); return [...m].map(([l, n]) => (n > 1 ? `${n} ${l}` : l)); };
 
 /** Kalimat untuk dibacakan. Tidak pernah menyebut jarak, karena kamera biasa tidak mengukurnya. */
-export function sentence(found: Found[]): string {
+export function sentence(found: Found[], where = "Di foto ini terdapat"): string {
   if (!found.length) return "Saya tidak mengenali benda apa pun. Coba arahkan ulang kamera. Ini bukan berarti jalannya kosong.";
   const sure = count(found.filter((f) => f.score >= SURE)), maybe = count(found.filter((f) => f.score < SURE));
   const out = [];
-  if (sure.length) out.push(`Di foto ini terdapat ${list(sure)}.`);
+  if (sure.length) out.push(`${where} ${list(sure)}.`);
   if (maybe.length) out.push(`${sure.length ? "Mungkin juga ada" : "Saya tidak yakin. Mungkin ada"} ${list(maybe)}.`);
   if (found.some((f) => f.obstacle)) out.push("Ada benda yang mungkin menghalangi jalan.");
   return out.join(" ");
@@ -38,6 +38,36 @@ export function loadModel() {
     return coco.load({ modelUrl: "/models/coco-ssd/model.json" });
   })().catch((e) => { model = null; throw e; });
   return model;
+}
+const side = (f: Found, width: number) => { const m = (f.box[0] + f.box[2] / 2) / width; return m < 0.33 ? "di kiri" : m > 0.67 ? "di kanan" : "di tengah"; };
+
+/**
+ * Memutuskan kapan sesuatu layak diucapkan saat kamera langsung menyala.
+ * Benda harus terlihat di 3 dari 4 gambar terakhir, dan tidak diulang selama 15 detik sejak terakhir terlihat.
+ */
+export class Announcer {
+  private frames: Set<string>[] = [];
+  private last = new Map<string, number>();
+  private spoke = -Infinity;
+  next(found: Found[], width: number, at: number): string | null {
+    const sure = found.filter((f) => f.score >= 0.5), key = (f: Found) => (f.obstacle ? `!${f.label}` : f.label);
+    this.frames = [...this.frames.slice(-3), new Set(sure.map(key))];
+    const steady = sure.filter((f) => this.frames.filter((s) => s.has(key(f))).length >= 3);
+    const fresh = steady.filter((f) => at - (this.last.get(key(f)) ?? -Infinity) > 15000);
+    const speak = fresh.length > 0 && at - this.spoke > 2500;
+    // Yang masih terlihat dan sudah pernah disebut dianggap masih diketahui pengguna.
+    for (const f of steady) if (speak || !fresh.includes(f)) this.last.set(key(f), at);
+    if (!speak) return null;
+    this.spoke = at;
+    const block = fresh.filter((f) => f.obstacle), rest = fresh.filter((f) => !f.obstacle).slice(0, 3);
+    const say = (l: Found[]) => list([...new Set(l.map((f) => `${f.label} ${side(f, width)}`))]);
+    return [block.length ? `Awas, ada ${say(block)}, mungkin menghalangi jalan.` : "", rest.length ? `Ada ${say(rest)}.` : ""].filter(Boolean).join(" ");
+  }
+  reset() { this.frames = []; this.last.clear(); this.spoke = -Infinity; }
+}
+
+export async function detectLive(video: HTMLVideoElement): Promise<Found[]> {
+  return interpret(await (await loadModel()).detect(video, 20, MAYBE), video.videoWidth, video.videoHeight);
 }
 export async function detect(img: HTMLCanvasElement): Promise<Found[]> {
   return interpret(await (await loadModel()).detect(img, 20, MAYBE), img.width, img.height);

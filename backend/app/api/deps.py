@@ -28,6 +28,8 @@ def fail(code: int, message: str, kind: str = "error"):
 
 
 def client_ip(request: Request) -> str:
+    if get_settings().serverless:  # diisi oleh Vercel, tidak dapat dipalsukan pengunjung
+        return request.headers.get("x-real-ip") or "?"
     return request.client.host if request.client else "?"
 
 

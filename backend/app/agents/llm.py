@@ -12,6 +12,27 @@ class LLMError(Exception):
     pass
 
 
+class QuotaError(LLMError):
+    """Kuota atau batas per menit dari penyedia sudah habis."""
+
+
+def slim(schema):
+    """Membuang bagian JSON Schema yang tidak diterima semua penyedia. Validasi penuh tetap dilakukan Pydantic."""
+    if isinstance(schema, list):
+        return [slim(x) for x in schema]
+    if not isinstance(schema, dict):
+        return schema
+    if "anyOf" in schema and len(real := [x for x in schema["anyOf"] if x.get("type") != "null"]) == 1:
+        schema = {**{k: v for k, v in schema.items() if k != "anyOf"}, **real[0]}
+    out = {}
+    for k, v in schema.items():
+        if k == "properties":
+            out[k] = {n: slim(x) for n, x in v.items()}
+        elif k not in ("title", "default", "format", "additionalProperties", "minLength", "maxLength", "maxItems"):
+            out[k] = slim(v)
+    return out
+
+
 @dataclass
 class Call:
     id: str
@@ -38,6 +59,8 @@ class AnthropicLLM:
         try:
             r = self.client.messages.create(model=self.model, max_tokens=700, system=system, messages=messages, **extra)
         except self.error as e:
+            if getattr(e, "status_code", None) == 429:
+                raise QuotaError("kuota habis") from e
             raise LLMError(type(e).__name__) from e
         out = Reply(raw={"role": "assistant", "content": [b.model_dump(exclude_none=True) for b in r.content]})
         for b in r.content:
@@ -66,14 +89,16 @@ class OpenAILLM:
         self.client = httpx.Client(base_url=s.llm_base_url.rstrip("/"), headers=headers, timeout=s.llm_timeout, transport=transport)
 
     def chat(self, system: str, messages: list, tools: list[dict]) -> Reply:
-        body = {"model": self.model, "messages": [{"role": "system", "content": system}, *messages]}
+        body = {"model": self.model, "messages": [{"role": "system", "content": system}, *messages], **({"reasoning_effort": "low"} if "googleapis" in str(self.client.base_url) else {})}
         if tools:
-            body["tools"] = [{"type": "function", "function": {"name": t["name"], "description": t["description"], "parameters": t["schema"]}} for t in tools]
+            body["tools"] = [{"type": "function", "function": {"name": t["name"], "description": t["description"], "parameters": slim(t["schema"])}} for t in tools]
         for attempt in (1, 2):
             try:
                 r = self.client.post("/chat/completions", json=body)
                 if r.status_code >= 500 and attempt == 1:
                     continue
+                if r.status_code == 429:
+                    raise QuotaError("kuota habis")
                 r.raise_for_status()
                 m = r.json()["choices"][0]["message"]
                 calls = [Call(c["id"], c["function"]["name"], json.loads(c["function"]["arguments"] or "{}")) for c in m.get("tool_calls") or []]

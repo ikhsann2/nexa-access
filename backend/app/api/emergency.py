@@ -1,18 +1,20 @@
+import hmac
 import json
 import uuid
 from datetime import timedelta
 from typing import Literal
 
+import httpx
 from fastapi import APIRouter, Query
 from pydantic import AwareDatetime, EmailStr, Field
 from sqlalchemy import func, select
 
 from ..core.config import get_settings
-from ..core.security import now
+from ..core.security import digest, now
 from ..models import EmergencyContact, EmergencyDelivery, EmergencyEvent, SafetyEvent, User
 from ..services import emergency as sos
 from ..services import safety
-from ..services.common import audit, has_consent, notify, relatives
+from ..services.common import audit, has_consent, notify, record_error, relatives
 from .deps import DB, In, Me, fail, limit, own
 
 router = APIRouter(tags=["Darurat"])
@@ -133,7 +135,34 @@ def trigger(body: Trigger, me: Me, db: DB):
     db.flush()
     audit(db, "sos.triggered", me.id, event=str(e.id), drill=e.is_drill)
     db.commit()
+    if get_settings().serverless:
+        guard(e.id)
     return event_out(e)
+
+
+def guard(event_id: uuid.UUID) -> None:
+    """Memanggil diri sendiri sebagai permintaan terpisah, karena fungsi serverless berhenti setelah menjawab."""
+    def call():
+        try:
+            httpx.post(f"{get_settings().public_api_url}/api/v1/emergency/watch", json={"token": digest(f"watch:{event_id}"), "event_id": str(event_id)}, timeout=httpx.Timeout(3, read=1))
+        except httpx.ReadTimeout:
+            pass  # memang tidak ditunggu
+        except httpx.HTTPError as err:
+            record_error("sos.watch", err)
+    call()
+
+
+class WatchIn(In):
+    event_id: uuid.UUID
+    token: str = Field(max_length=100)
+
+
+@router.post("/emergency/watch", include_in_schema=False)
+def watch(body: WatchIn):
+    if not hmac.compare_digest(body.token, digest(f"watch:{body.event_id}")):
+        fail(403, "Permintaan ditolak.", "forbidden")
+    sos.watch(body.event_id)
+    return {}
 
 
 def _mine(db, event_id, me) -> EmergencyEvent:
